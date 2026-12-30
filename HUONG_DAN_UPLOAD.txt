@@ -1,0 +1,21 @@
+HƯỚNG DẪN ĐƯA LÊN GITHUB + TẠO APK
+==================================
+
+1. Tạo repo mới trên GitHub
+   - Vào github.com → New repository
+   - Tên: KT0708E-DSP-Studio (hoặc tên bạn muốn)
+   - Public → Create
+
+2. Upload toàn bộ file trong thư mục này lên repo
+   Cách dễ: repo → Add file → Upload files → kéo hết file vào → Commit
+
+3. Bật GitHub Pages
+   - Settings → Pages → Source: Deploy from a branch → main / root → Save
+   - Link sẽ là: https://USERNAME.github.io/KT0708E-DSP-Studio/
+
+4. Tạo APK
+   - Vào https://www.pwabuilder.com
+   - Dán link GitHub Pages ở trên
+   - Start → Android → Generate Package → tải file .apk
+
+Xong. Cài APK trên điện thoại (bật nguồn không xác định nếu cần).

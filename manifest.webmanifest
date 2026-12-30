@@ -1,0 +1,33 @@
+{
+  "name": "KT0708E DSP Studio",
+  "short_name": "KT0708 DSP",
+  "description": "Chỉnh EQ 16 band, Echo, Reverb và nạp cấu hình vào chip KT0708E — không cần mật khẩu",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#38bdf8",
+  "lang": "vi",
+  "categories": ["utilities", "music"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

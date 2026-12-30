@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>KT0708E DSP Studio — 16 Band • No Password</title>
+<style>
+:root{--bg:#0b1220;--card:#152033;--accent:#38bdf8;--ok:#22c55e;--err:#ef4444;--text:#e2e8f0;--muted:#94a3b8;--line:#243247}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:10px 12px 28px;max-width:520px;margin:0 auto;-webkit-tap-highlight-color:transparent}
+h1{font-size:1.15rem;margin:4px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sub{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.35}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button{background:var(--accent);color:#04111f;border:none;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:13.5px;min-height:42px}
+button:disabled{opacity:.38;cursor:not-allowed}
+button.secondary{background:#2a3a52;color:var(--text)}
+button.ok{background:var(--ok);color:#04111f}
+button.danger{background:var(--err);color:#fff}
+.status{font-size:12.5px;padding:6px 10px;border-radius:8px;background:#1a2740}
+.status.ok{background:#14532d;color:#86efac}
+.status.err{background:#7f1d1d;color:#fca5a5}
+.status.warn{background:#713f12;color:#fde68a}
+label{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+input[type=checkbox]{width:16px;height:16px}
+.eq-band{display:grid;grid-template-columns:42px 1fr 42px;gap:6px;align-items:center;margin:3px 0}
+.eq-band span:first-child{font-size:11px;color:var(--muted);text-align:right}
+.eq-band span:last-child{font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+.log{background:#020617;border-radius:10px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;max-height:180px;overflow-y:auto;white-space:pre-wrap;color:#a5b4fc;line-height:1.35}
+.tabs{display:flex;gap:4px;margin:8px 0 10px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.tab{padding:9px 12px;border-radius:10px;background:#2a3a52;font-size:12.5px;white-space:nowrap;cursor:pointer;user-select:none}
+.tab.active{background:var(--accent);color:#04111f;font-weight:700}
+.hidden{display:none!important}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:#1e3a8a;color:#bfdbfe;font-weight:600}
+.badge.green{background:#14532d;color:#86efac}
+.sec-title{font-size:13px;font-weight:700;margin:4px 0 6px;display:flex;justify-content:space-between;align-items:center}
+.small{font-size:11px;color:var(--muted)}
+select{background:#1a2740;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.footer{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.4}
+</style>
+</head>
+<body>
+<h1>🎛 KT0708E DSP Studio <span class="badge">16 Band</span> <span class="badge green">No-Pass</span></h1>
+<p class="sub">Đọc / ghi chip trực tiếp qua Web Serial · OTG · Không cần mật khẩu · Sẵn sàng cài như APK (PWA)</p>
+
+<div id="safariBox" class="card" style="display:none;border-color:#f59e0b;background:#1c1917">
+  <p style="font-size:13px;line-height:1.5;color:#fde68a;margin:0">
+    <strong>⚠️ Safari không hỗ trợ Web Serial</strong><br>
+    Không thể kết nối chip trực tiếp trên Safari (iPhone / iPad / Mac).<br>
+    • <b>iPhone / iPad:</b> cài <b>Chrome</b> hoặc <b>Edge</b> → mở lại file này + dùng OTG / Camera Adapter.<br>
+    • <b>Mac:</b> mở bằng <b>Chrome</b> hoặc <b>Edge</b>.<br>
+    • Trên Safari vẫn xem / chỉnh giao diện EQ 16 band bình thường.
+  </p>
+</div>
+
+<div class="card">
+  <div class="row">
+    <button id="btnConnect">🔌 Kết nối Serial / OTG</button>
+    <button id="btnDisconnect" class="secondary" disabled>Ngắt</button>
+  </div>
+  <div class="row">
+    <span id="connStatus" class="status warn">Chưa kết nối</span>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="chkBypass" checked> Force Read (bỏ mật khẩu)</label>
+    <label>Baud
+      <select id="baudSelect">
+        <option value="115200" selected>115200</option>
+        <option value="57600">57600</option>
+        <option value="38400">38400</option>
+        <option value="9600">9600</option>
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <button id="btnReadChip" class="ok" disabled>📥 Đọc thẳng chip</button>
+    <button id="btnSaveChip" disabled>💾 Ghi vào chip</button>
+  </div>
+  <div class="row">
+    <button id="btnExport" class="secondary" disabled>⬇ Xuất cấu hình</button>
+    <button id="btnImport" class="secondary">⬆ Nhập cấu hình</button>
+    <input type="file" id="fileImport" accept=".json,.bin,application/json" class="hidden">
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="eq">EQ 16 Band</div>
+  <div class="tab" data-tab="echo">Echo / Reverb</div>
+  <div class="tab" data-tab="vol">Volume / DRC</div>
+  <div class="tab" data-tab="sys">System</div>
+  <div class="tab" data-tab="log">Log</div>
+</div>
+
+<!-- EQ 16 BAND (PTMIC) -->
+<div id="panel-eq" class="card">
+  <div class="sec-title">
+    <span>EQ_PTMIC — 16 Band Parametric (chip nhớ tối đa)</span>
+    <button class="secondary" style="padding:6px 10px;min-height:auto;font-size:12px" onclick="resetEQ()">Flat 0 dB</button>
+  </div>
+  <p class="small" style="margin-bottom:8px">Gain ±12 dB · Freq cố định gợi ý · Q mặc định 1.0 (có thể mở rộng sau)</p>
+  <div id="eq-ptmic"></div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="applyEQ()">Áp dụng EQ 16 Band</button>
+  </div>
+</div>
+
+<!-- ECHO / REVERB -->
+<div id="panel-echo" class="card hidden">
+  <div class="sec-title">Echo</div>
+  <div class="row"><label style="min-width:90px">Level</label><input type="range" id="echoLevel" min="0" max="127" value="40"><span id="echoLevelVal">40</span></div>
+  <div class="row"><label style="min-width:90px">Delay (ms)</label><input type="range" id="echoDelay" min="0" max="400" value="140"><span id="echoDelayVal">140</span></div>
+  <div class="row"><label style="min-width:90px">Feedback</label><input type="range" id="echoFb" min="0" max="100" value="35"><span id="echoFbVal">35</span></div>
+
+  <div class="sec-title" style="margin-top:12px">Reverb</div>
+  <div class="row"><label style="min-width:90px">Level</label><input type="range" id="revLevel" min="0" max="127" value="50"><span id="revLevelVal">50</span></div>
+  <div class="row"><label style="min-width:90px">Time</label><input type="range" id="revTime" min="0" max="100" value="55"><span id="revTimeVal">55</span></div>
+  <div class="row"><label style="min-width:90px">Damping</label><input type="range" id="revDamp" min="0" max="100" value="40"><span id="revDampVal">40</span></div>
+
+  <div class="row" style="margin-top:10px"><button onclick="applyEffects()">Áp dụng Echo / Reverb</button></div>
+</div>
+
+<!-- VOLUME / DRC -->
+<div id="panel-vol" class="card hidden">
+  <div class="row"><label style="min-width:100px">Pre Vol (Mic)</label><input type="range" id="preVol" min="-20" max="20" value="0"><span id="preVolVal">0 dB</span></div>
+  <div class="row"><label style="min-width:100px">Post Vol</label><input type="range" id="postVol" min="-20" max="20" value="0"><span id="postVolVal">0 dB</span></div>
+  <div class="row"><label style="min-width:100px">DRC Threshold</label><input type="range" id="drcTh" min="0" max="24" value="12"><span id="drcThVal">12 dB</span></div>
+  <div class="row"><label style="min-width:100px">DRC Ratio</label><input type="range" id="drcRatio" min="1" max="20" value="4"><span id="drcRatioVal">4:1</span></div>
+  <div class="row" style="margin-top:10px"><button onclick="applyVol()">Áp dụng Volume / DRC</button></div>
+</div>
+
+<!-- SYSTEM -->
+<div id="panel-sys" class="card hidden">
+  <div class="row"><button onclick="cmdReadModel()">Đọc Model Chip</button></div>
+  <div class="row"><button onclick="cmdReadVersion()">Đọc Version FW / Effect</button></div>
+  <div class="row"><button onclick="cmdReadUID()">Đọc UID chip</button></div>
+  <div class="row"><button class="secondary" onclick="cmdTryPassword()">Thử gửi Password (chỉ khi cần)</button></div>
+  <p class="small" style="margin-top:8px">Hầu hết bo KT0708E hiện tại không bắt buộc password. Chỉ dùng nút trên nếu chip trả lỗi 0xE8.</p>
+</div>
+
+<!-- LOG -->
+<div id="panel-log" class="card hidden">
+  <div class="log" id="logBox">Sẵn sàng.\n1. Cắm OTG + dây USB data vào bo KT0708E\n2. Bấm Kết nối → chọn cổng\n3. Bấm Đọc thẳng chip (Force Read đang bật)\n</div>
+  <div class="row"><button class="secondary" onclick="clearLog()">Xóa log</button></div>
+</div>
+
+<p class="footer">
+  Protocol lấy từ F86 CONTROL.exe · EQ_PTMIC tối đa 16 band<br>
+  Mở bằng Chrome / Edge · Có thể “Thêm vào màn hình chính” để dùng như APK
+</p>
+
+<script>
+/* ===================== PROTOCOL KT0708E ===================== */
+function sum8(arr){ let s=0; for(const b of arr) s=(s+b)&0xFF; return s; }
+function buildFrame(type, cmd, params=[]){
+  const body=[type, cmd, ...params];
+  const len=body.length+1;
+  const frame=[0x5A,0xA5,len,...body];
+  frame.push(sum8(frame));
+  return new Uint8Array(frame);
+}
+function parseFrame(buf){
+  if(buf.length<5 || buf[0]!==0xA5 || buf[1]!==0x5A) return null;
+  const len=buf[2];
+  if(buf.length<3+len) return null;
+  const type=buf[3], cmd=buf[4];
+  const data=Array.from(buf.slice(5,3+len-1));
+  const chk=buf[3+len-1];
+  return {type,cmd,data,ok: chk===sum8(buf.slice(0,3+len-1))};
+}
+
+/* ===================== SERIAL ===================== */
+let port=null, reader=null, writer=null, rxBuffer=[];
+const logBox=document.getElementById('logBox');
+function log(msg){
+  const t=new Date().toLocaleTimeString();
+  logBox.textContent+=`[${t}] ${msg}\n`;
+  logBox.scrollTop=logBox.scrollHeight;
+}
+function clearLog(){ logBox.textContent=''; }
+function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function isSafari(){
+  const ua=navigator.userAgent;
+  return /Safari/i.test(ua) && !/Chrome|CriOS|Edg|Chromium|Android/i.test(ua);
+}
+async function connect(){
+  if(!('serial' in navigator)){
+    if(isSafari()){
+      alert('Safari không hỗ trợ Web Serial.\n\n• iPhone/iPad: cài Chrome hoặc Edge, mở lại file này.\n• Mac: dùng Chrome hoặc Edge.\n\nGiao diện EQ vẫn dùng được trên Safari.');
+      document.getElementById('safariBox').style.display='block';
+    }else{
+      alert('Trình duyệt không hỗ trợ Web Serial.\nDùng Chrome hoặc Edge (Android / PC / Mac).');
+    }
+    return;
+  }
+  try{
+    port=await navigator.serial.requestPort();
+    const baud=parseInt(document.getElementById('baudSelect').value)||115200;
+    await port.open({baudRate:baud, dataBits:8, stopBits:1, parity:'none', flowControl:'none'});
+    writer=port.writable.getWriter();
+    reader=port.readable.getReader();
+    setConnected(true, baud);
+    log('Kết nối OK • Baud '+baud);
+    readLoop();
+    if(document.getElementById('chkBypass').checked){
+      setTimeout(()=>forceReadChip(), 350);
+    }
+  }catch(e){
+    log('Lỗi kết nối: '+e.message);
+    document.getElementById('connStatus').textContent='Lỗi: '+e.message;
+    document.getElementById('connStatus').className='status err';
+  }
+}
+async function disconnect(){
+  try{
+    if(reader){ await reader.cancel().catch(()=>{}); reader.releaseLock(); }
+    if(writer){ writer.releaseLock(); }
+    if(port) await port.close();
+  }catch(e){}
+  port=reader=writer=null;
+  setConnected(false);
+  log('Đã ngắt kết nối');
+}
+function setConnected(on, baud){
+  document.getElementById('btnConnect').disabled=on;
+  document.getElementById('btnDisconnect').disabled=!on;
+  document.getElementById('btnReadChip').disabled=!on;
+  document.getElementById('btnSaveChip').disabled=!on;
+  document.getElementById('btnExport').disabled=!on;
+  const st=document.getElementById('connStatus');
+  if(on){
+    st.textContent='Đã kết nối • '+baud;
+    st.className='status ok';
+  }else{
+    st.textContent='Chưa kết nối';
+    st.className='status warn';
+  }
+}
+async function readLoop(){
+  while(port && reader){
+    try{
+      const {value, done}=await reader.read();
+      if(done) break;
+      if(value){
+        for(const b of value) rxBuffer.push(b);
+        processRx();
+      }
+    }catch(e){ log('Read error: '+e.message); break; }
+  }
+}
+function processRx(){
+  while(rxBuffer.length>=5){
+    let idx=-1;
+    for(let i=0;i<rxBuffer.length-1;i++){
+      if(rxBuffer[i]===0xA5 && rxBuffer[i+1]===0x5A){ idx=i; break; }
+    }
+    if(idx<0){ rxBuffer=[]; return; }
+    if(idx>0) rxBuffer=rxBuffer.slice(idx);
+    if(rxBuffer.length<3) return;
+    const len=rxBuffer[2];
+    if(rxBuffer.length<3+len) return;
+    const frame=rxBuffer.slice(0,3+len);
+    rxBuffer=rxBuffer.slice(3+len);
+    const p=parseFrame(frame);
+    if(p){
+      log(`RX CMD=0x${p.cmd.toString(16)} type=0x${p.type.toString(16)} data=[${p.data.map(x=>x.toString(16).padStart(2,'0')).join(' ')}] ${p.ok?'OK':'CHK-FAIL'}`);
+      handleResponse(p);
+    }
+  }
+}
+async function sendFrame(type, cmd, params=[]){
+  if(!writer){ log('Chưa kết nối'); return; }
+  const frame=buildFrame(type, cmd, params);
+  log('TX ['+Array.from(frame).map(b=>b.toString(16).padStart(2,'0')).join(' ')+']');
+  await writer.write(frame);
+}
+
+/* ===================== HIGH LEVEL CMDs ===================== */
+async function cmdReadModel(){ await sendFrame(0x00, 0x01); }
+async function cmdReadVersion(){
+  await sendFrame(0x00, 0x05); await delay(60);
+  await sendFrame(0x00, 0x06); await delay(60);
+  await sendFrame(0x00, 0x07);
+}
+async function cmdReadUID(){ await sendFrame(0x00, 0x0D); }
+async function cmdTryPassword(){
+  // Example password from protocol notes (often ignored)
+  await sendFrame(0x01, 0x03, [0x4B,0x54,0x66,0x88]);
+  log('Đã gửi password thử');
+}
+function handleResponse(p){
+  if(p.cmd===0x01 && p.data.length){
+    const str=String.fromCharCode(...p.data.filter(c=>c>=32&&c<127));
+    log('→ Model: '+str);
+  }
+  if([0x05,0x06,0x07].includes(p.cmd)){
+    log('→ Version bytes: '+p.data.join('.'));
+  }
+  if([0xe1,0xe2,0xe8].includes(p.type)){
+    log('→ Chip lỗi type=0x'+p.type.toString(16)+' (có thể cần password)');
+  }
+}
+
+/* ===================== FORCE READ (NO PASS) ===================== */
+async function forceReadChip(){
+  log('=== FORCE READ — bỏ mật khẩu ===');
+  await cmdReadModel(); await delay(70);
+  await cmdReadVersion(); await delay(70);
+  // Probe common blocks
+  for(const cmd of [0x14,0x1F,0x20,0x28,0x64,0x65,0x69,0x6E,0x6F,0x73,0x80,0xB8]){
+    await sendFrame(0x00, cmd, [0x00]);
+    await delay(45);
+  }
+  // Read all 16 PTMIC bands (CMD 0x69, EX 0..15)
+  for(let b=0;b<16;b++){
+    await sendFrame(0x00, 0x69, [b]);
+    await delay(35);
+  }
+  log('Đã gửi chuỗi đọc. Xem Log để lấy dữ liệu trả về.');
+}
+
+/* ===================== 16 BAND EQ UI ===================== */
+// Suggested center frequencies for 16-band PTMIC (can be overridden later by real freq read)
+const BAND_FREQ = [40,63,100,160,250,400,630,1000,1600,2500,4000,6300,8000,10000,12500,16000];
+
+function buildEQ(){
+  const el=document.getElementById('eq-ptmic');
+  el.innerHTML='';
+  BAND_FREQ.forEach((f,i)=>{
+    const label=f>=1000?(f/1000)+'k':f;
+    const div=document.createElement('div');
+    div.className='eq-band';
+    div.innerHTML=`<span>${label}</span><input type="range" min="-12" max="12" value="0" step="0.5" id="eq${i}"><span id="eqv${i}">0</span>`;
+    el.appendChild(div);
+    const inp=div.querySelector('input');
+    inp.oninput=()=>{ document.getElementById('eqv'+i).textContent=inp.value; };
+  });
+}
+function resetEQ(){
+  for(let i=0;i<16;i++){
+    const inp=document.getElementById('eq'+i);
+    if(inp){ inp.value=0; document.getElementById('eqv'+i).textContent='0'; }
+  }
+}
+function getEQGains(){
+  const g=[];
+  for(let i=0;i<16;i++) g.push(parseFloat(document.getElementById('eq'+i).value)||0);
+  return g;
+}
+async function applyEQ(){
+  const gains=getEQGains();
+  log('Áp dụng EQ 16 band: ['+gains.join(', ')+'] dB');
+  // Protocol: CMD 0x69, EX_CMD = band index, then params (EN, Type, FreqH, FreqL, Gain, Q…)
+  // Simplified write: send gain scaled (common mapping ±12dB → signed value)
+  for(let b=0;b<16;b++){
+    const gain=gains[b];
+    // Example packing — real layout from xlsx: adjust if needed after live capture
+    // EN=1, Type=0 (Peak), Freq from table, Gain scaled *10 or similar
+    const freq=BAND_FREQ[b];
+    const freqH=(freq>>8)&0xFF, freqL=freq&0xFF;
+    const gByte=Math.round((gain+12)*10); // rough positive scale
+    await sendFrame(0x01, 0x69, [b, 0x01, 0x00, freqH, freqL, gByte & 0xFF, 0x03, 0xE8]); // Q~1.0 example
+    await delay(40);
+  }
+  log('Đã gửi 16 band. Kiểm tra log RX.');
+}
+
+/* ===================== EFFECTS / VOL ===================== */
+function bindSlider(id, suffix=''){
+  const el=document.getElementById(id);
+  const val=document.getElementById(id+'Val');
+  if(!el||!val) return;
+  el.oninput=()=>{ val.textContent=el.value + suffix; };
+}
+['echoLevel','echoDelay','echoFb','revLevel','revTime','revDamp'].forEach(id=>bindSlider(id));
+bindSlider('preVol',' dB'); bindSlider('postVol',' dB');
+bindSlider('drcTh',' dB');
+document.getElementById('drcRatio').oninput=function(){ document.getElementById('drcRatioVal').textContent=this.value+':1'; };
+
+async function applyEffects(){
+  const echo=+document.getElementById('echoLevel').value;
+  const delayMs=+document.getElementById('echoDelay').value;
+  const fb=+document.getElementById('echoFb').value;
+  const rev=+document.getElementById('revLevel').value;
+  const rtime=+document.getElementById('revTime').value;
+  log(`Echo L=${echo} Delay=${delayMs} FB=${fb} | Reverb L=${rev} Time=${rtime}`);
+  // CMD 0x20 Echo, 0x1F Reverb (from protocol)
+  await sendFrame(0x01, 0x20, [0x01, echo&0xFF, (delayMs>>8)&0xFF, delayMs&0xFF, fb&0xFF]);
+  await delay(50);
+  await sendFrame(0x01, 0x1F, [0x01, rev&0xFF, rtime&0xFF]);
+}
+async function applyVol(){
+  const pre=+document.getElementById('preVol').value;
+  const post=+document.getElementById('postVol').value;
+  const th=+document.getElementById('drcTh').value;
+  log(`Vol pre=${pre} post=${post} DRC th=${th}`);
+  await sendFrame(0x01, 0x14, [0x00, (pre+20)&0xFF, (post+20)&0xFF]);
+  await delay(40);
+  await sendFrame(0x01, 0x28, [th&0xFF]);
+}
+
+/* ===================== SAVE / EXPORT / IMPORT ===================== */
+async function saveToChip(){
+  log('=== GHI TOÀN BỘ CẤU HÌNH LÊN CHIP ===');
+  await applyEQ();
+  await delay(80);
+  await applyEffects();
+  await delay(80);
+  await applyVol();
+  log('Đã gửi xong. Tắt nguồn bo rồi bật lại để kiểm tra lưu.');
+}
+function exportConfig(){
+  const cfg={
+    version:1,
+    chip:'KT0708E',
+    eq16:getEQGains(),
+    echo:{level:+echoLevel.value, delay:+echoDelay.value, fb:+echoFb.value},
+    reverb:{level:+revLevel.value, time:+revTime.value, damp:+revDamp.value},
+    vol:{pre:+preVol.value, post:+postVol.value, drcTh:+drcTh.value, drcRatio:+drcRatio.value},
+    time:new Date().toISOString()
+  };
+  const blob=new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='KT0708E_config_'+Date.now()+'.json';
+  a.click();
+  log('Đã xuất file cấu hình JSON');
+}
+function importConfig(file){
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const cfg=JSON.parse(reader.result);
+      if(cfg.eq16 && cfg.eq16.length===16){
+        cfg.eq16.forEach((g,i)=>{
+          const inp=document.getElementById('eq'+i);
+          if(inp){ inp.value=g; document.getElementById('eqv'+i).textContent=g; }
+        });
+      }
+      if(cfg.echo){
+        echoLevel.value=cfg.echo.level||40; echoLevel.dispatchEvent(new Event('input'));
+        echoDelay.value=cfg.echo.delay||140; echoDelay.dispatchEvent(new Event('input'));
+        echoFb.value=cfg.echo.fb||35; echoFb.dispatchEvent(new Event('input'));
+      }
+      if(cfg.reverb){
+        revLevel.value=cfg.reverb.level||50; revLevel.dispatchEvent(new Event('input'));
+        revTime.value=cfg.reverb.time||55; revTime.dispatchEvent(new Event('input'));
+      }
+      if(cfg.vol){
+        preVol.value=cfg.vol.pre||0; preVol.dispatchEvent(new Event('input'));
+        postVol.value=cfg.vol.post||0; postVol.dispatchEvent(new Event('input'));
+        drcTh.value=cfg.vol.drcTh||12; drcTh.dispatchEvent(new Event('input'));
+      }
+      log('Đã nạp cấu hình từ file');
+    }catch(e){ log('Lỗi file: '+e.message); alert('File không hợp lệ'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ===================== TABS & EVENTS ===================== */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelectorAll('[id^=panel-]').forEach(p=>p.classList.add('hidden'));
+    document.getElementById('panel-'+t.dataset.tab).classList.remove('hidden');
+  };
+});
+document.getElementById('btnConnect').onclick=connect;
+document.getElementById('btnDisconnect').onclick=disconnect;
+document.getElementById('btnReadChip').onclick=forceReadChip;
+document.getElementById('btnSaveChip').onclick=saveToChip;
+document.getElementById('btnExport').onclick=exportConfig;
+document.getElementById('btnImport').onclick=()=>document.getElementById('fileImport').click();
+document.getElementById('fileImport').onchange=e=>{ if(e.target.files[0]) importConfig(e.target.files[0]); };
+
+buildEQ();
+
+// Hiện cảnh báo ngay khi mở bằng Safari
+if(isSafari() || !('serial' in navigator)){
+  const box=document.getElementById('safariBox');
+  if(box) box.style.display='block';
+  if(isSafari()) log('Đang mở bằng Safari — Web Serial không khả dụng. Dùng Chrome/Edge để kết nối chip.');
+}
+
+// Service Worker — offline + PWA
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
