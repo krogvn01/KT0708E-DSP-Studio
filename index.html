@@ -8,68 +8,99 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>KT0708E DSP Studio — 16 Band • No Password</title>
+<title>KT0708E DSP Studio — Safari / Chrome / Edge • v5</title>
 <style>
-:root{--bg:#0b1220;--card:#152033;--accent:#38bdf8;--ok:#22c55e;--err:#ef4444;--text:#e2e8f0;--muted:#94a3b8;--line:#243247}
+:root{--bg:#0b1220;--card:#152033;--accent:#38bdf8;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--text:#e2e8f0;--muted:#94a3b8;--line:#243247;--panel:#1a2740}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:10px 12px 28px;max-width:520px;margin:0 auto;-webkit-tap-highlight-color:transparent}
-h1{font-size:1.15rem;margin:4px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sub{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.35}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:10px 12px 32px;max-width:600px;margin:0 auto;-webkit-tap-highlight-color:transparent}
+h1{font-size:1.12rem;margin:4px 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sub{font-size:11.5px;color:var(--muted);margin-bottom:8px;line-height:1.35}
 .card{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-button{background:var(--accent);color:#04111f;border:none;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:13.5px;min-height:42px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+button{background:var(--accent);color:#04111f;border:none;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer;font-size:13px;min-height:40px}
 button:disabled{opacity:.38;cursor:not-allowed}
 button.secondary{background:#2a3a52;color:var(--text)}
 button.ok{background:var(--ok);color:#04111f}
 button.danger{background:var(--err);color:#fff}
-.status{font-size:12.5px;padding:6px 10px;border-radius:8px;background:#1a2740}
+button.toggle{background:#1e2d45;color:var(--muted);border:1px solid var(--line);font-size:12px;padding:8px 6px;min-height:36px}
+button.toggle.on{background:#0ea5e9;color:#04111f;border-color:#38bdf8;font-weight:700}
+button.toggle.warn-on{background:#f59e0b;color:#04111f;border-color:#fbbf24;font-weight:700}
+.status{font-size:12px;padding:5px 10px;border-radius:8px;background:var(--panel)}
 .status.ok{background:#14532d;color:#86efac}
 .status.err{background:#7f1d1d;color:#fca5a5}
 .status.warn{background:#713f12;color:#fde68a}
-label{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
-input[type=range]{width:100%;accent-color:var(--accent);height:28px}
-input[type=checkbox]{width:16px;height:16px}
-.eq-band{display:grid;grid-template-columns:42px 1fr 42px;gap:6px;align-items:center;margin:3px 0}
+label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px}
+input[type=number],input[type=text]{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;width:80px}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+.eq-band{display:grid;grid-template-columns:42px 1fr 48px;gap:6px;align-items:center;margin:3px 0}
 .eq-band span:first-child{font-size:11px;color:var(--muted);text-align:right}
-.eq-band span:last-child{font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
-.log{background:#020617;border-radius:10px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;max-height:180px;overflow-y:auto;white-space:pre-wrap;color:#a5b4fc;line-height:1.35}
+.eq-band span:last-child{font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right}
+.log{background:#020617;border-radius:10px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;max-height:220px;overflow-y:auto;white-space:pre-wrap;color:#a5b4fc;line-height:1.35}
 .tabs{display:flex;gap:4px;margin:8px 0 10px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
-.tab{padding:9px 12px;border-radius:10px;background:#2a3a52;font-size:12.5px;white-space:nowrap;cursor:pointer;user-select:none}
+.tab{padding:8px 11px;border-radius:10px;background:#2a3a52;font-size:12px;white-space:nowrap;cursor:pointer;user-select:none}
 .tab.active{background:var(--accent);color:#04111f;font-weight:700}
 .hidden{display:none!important}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:#1e3a8a;color:#bfdbfe;font-weight:600}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;background:#1e3a8a;color:#bfdbfe;font-weight:600}
 .badge.green{background:#14532d;color:#86efac}
-.sec-title{font-size:13px;font-weight:700;margin:4px 0 6px;display:flex;justify-content:space-between;align-items:center}
-.small{font-size:11px;color:var(--muted)}
-select{background:#1a2740;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.sec-title{font-size:12.5px;font-weight:700;margin:4px 0 6px;display:flex;justify-content:space-between;align-items:center;color:#bae6fd}
+.small{font-size:11px;color:var(--muted);line-height:1.35}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px}
+.meter-bar{flex:1;height:14px;background:#0f172a;border-radius:7px;overflow:hidden;border:1px solid var(--line);position:relative}
+.meter-fill{height:100%;background:linear-gradient(90deg,#22c55e,#38bdf8,#f59e0b);width:0%;transition:width .25s}
+.meter-label{font-size:11px;font-variant-numeric:tabular-nums;min-width:62px;color:#e2e8f0}
+.box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:rgba(15,23,42,.45)}
+.slider-row{display:grid;grid-template-columns:82px 1fr 56px;gap:6px;align-items:center;margin:3px 0}
+.slider-row label{font-size:11.5px;color:var(--muted)}
+.slider-row span{font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums}
+.rev-row{display:grid;grid-template-columns:1fr 56px 118px;gap:8px;align-items:center;margin:5px 0}
+.rev-row input[type=number]{width:56px;text-align:center;padding:4px 4px;font-size:12px}
+.rev-row .rev-lbl{font-size:11.5px;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.en-pill{background:#1e2d45;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;min-height:auto;line-height:1.2}
+.en-pill.on{background:#0ea5e9;color:#04111f;border-color:#38bdf8}
 .footer{font-size:11px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.4}
 </style>
 </head>
 <body>
-<h1>🎛 KT0708E DSP Studio <span class="badge">16 Band</span> <span class="badge green">No-Pass</span></h1>
-<p class="sub">Đọc / ghi chip trực tiếp qua Web Serial · OTG · Không cần mật khẩu · Sẵn sàng cài như APK (PWA)</p>
+<h1>🎛 KT0708E DSP Studio <span class="badge">v2.0</span> <span class="badge green">Little-Endian OK</span></h1>
+<p class="sub">Đã sửa chuẩn giao thức <b>kt_protocol.xlsx</b> (Little-Endian + Q/Gain 16-bit) · Bổ sung đầy đủ chức năng từ F86 CONTROL.exe</p>
 
-<div id="safariBox" class="card" style="display:none;border-color:#f59e0b;background:#1c1917">
-  <p style="font-size:13px;line-height:1.5;color:#fde68a;margin:0">
-    <strong>⚠️ Safari không hỗ trợ Web Serial</strong><br>
-    Không thể kết nối chip trực tiếp trên Safari (iPhone / iPad / Mac).<br>
-    • <b>iPhone / iPad:</b> cài <b>Chrome</b> hoặc <b>Edge</b> → mở lại file này + dùng OTG / Camera Adapter.<br>
-    • <b>Mac:</b> mở bằng <b>Chrome</b> hoặc <b>Edge</b>.<br>
-    • Trên Safari vẫn xem / chỉnh giao diện EQ 16 band bình thường.
+<div id="safariBox" class="card" style="display:none;border-color:#38bdf8;background:#0f1d30">
+  <p style="font-size:12.5px;line-height:1.45;color:#bae6fd">
+    <strong>ℹ️ Chế độ chỉnh &amp; mô phỏng (Safari / iOS):</strong> Giao diện, tab, Reverb, EQ 16-band &amp; xuất/nhập JSON hoạt động đầy đủ. Để nạp/đọc trực tiếp qua cổng COM/USB, dùng <b>Chrome / Edge</b>.
   </p>
 </div>
 
+<!-- THANH TRẠNG THÁI + CPU/RAM + KẾT NỐI -->
 <div class="card">
-  <div class="row">
-    <button id="btnConnect">🔌 Kết nối Serial / OTG</button>
-    <button id="btnDisconnect" class="secondary" disabled>Ngắt</button>
-  </div>
-  <div class="row">
+  <div class="row" style="justify-content:space-between">
+    <div class="row" style="margin:0">
+      <button id="btnConnect">🔌 Kết nối Serial</button>
+      <button id="btnDisconnect" class="secondary" disabled>Ngắt</button>
+    </div>
     <span id="connStatus" class="status warn">Chưa kết nối</span>
   </div>
+
+  <!-- CPU / RAM / FW / Protocol bar -->
+  <div class="box" style="margin-top:8px">
+    <div class="row" style="margin:2px 0">
+      <span class="meter-label" id="cpuText">CPU: --%</span>
+      <div class="meter-bar"><div class="meter-fill" id="cpuBar"></div></div>
+      <span class="meter-label" id="ramText" style="text-align:right">RAM: --%</span>
+      <div class="meter-bar"><div class="meter-fill" id="ramBar"></div></div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin:4px 0 0;font-size:11px;color:var(--muted)">
+      <span id="fwInfo">FW: -- | Giao thức: --</span>
+      <label><input type="checkbox" id="chkLogEn" checked> LOG_EN</label>
+    </div>
+  </div>
+
   <div class="row">
-    <label><input type="checkbox" id="chkBypass" checked> Force Read (bỏ mật khẩu)</label>
+    <label><input type="checkbox" id="chkBypass" checked> Force Read (không mật khẩu)</label>
     <label>Baud
       <select id="baudSelect">
         <option value="115200" selected>115200</option>
@@ -80,171 +111,325 @@ select{background:#1a2740;color:var(--text);border:1px solid var(--line);border-
     </label>
   </div>
   <div class="row">
-    <button id="btnReadChip" class="ok" disabled>📥 Đọc thẳng chip</button>
-    <button id="btnSaveChip" disabled>💾 Ghi vào chip</button>
-  </div>
-  <div class="row">
-    <button id="btnExport" class="secondary" disabled>⬇ Xuất cấu hình</button>
-    <button id="btnImport" class="secondary">⬆ Nhập cấu hình</button>
-    <input type="file" id="fileImport" accept=".json,.bin,application/json" class="hidden">
+    <button id="btnReadChip" class="ok" disabled>📥 SYNC / Đọc chip</button>
+    <button id="btnSaveChip" disabled>💾 DOWNLOAD / Ghi chip</button>
+    <button id="btnExport" class="secondary">⬇ Xuất JSON</button>
+    <button id="btnImport" class="secondary">⬆ Nhập JSON</button>
+    <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
   </div>
 </div>
 
+<!-- NAVIGATION TABS -->
 <div class="tabs">
-  <div class="tab active" data-tab="eq">EQ 16 Band</div>
-  <div class="tab" data-tab="mic">EQ MIC0 / MIC1</div>
-  <div class="tab" data-tab="vol">Volume</div>
-  <div class="tab" data-tab="echo">Echo / Reverb</div>
-  <div class="tab" data-tab="sys">System</div>
-  <div class="tab" data-tab="log">Log</div>
+  <div class="tab active" data-tab="vol">VOLUME</div>
+  <div class="tab" data-tab="eq">EQ 16 Band</div>
+  <div class="tab" data-tab="mic">EQ MIC01 / MIC23</div>
+  <div class="tab" data-tab="echo">EFFECT</div>
+  <div class="tab" data-tab="howling">HOWLING</div>
+  <div class="tab" data-tab="gate">NoiseGate</div>
+  <div class="tab" data-tab="reg">REG / SYS</div>
+  <div class="tab" data-tab="log">LOG</div>
 </div>
 
-<!-- EQ 16 BAND (PTMIC) -->
-<div id="panel-eq" class="card">
+<!-- ===================== TAB: VOLUME (AudioPath + PRE_VOL + INV/Delay + PGA + Other) ===================== -->
+<div id="panel-vol" class="card">
   <div class="sec-title">
-    <span>EQ_PTMIC — 16 Band (tối đa chip nhớ)</span>
-    <button class="secondary" style="padding:6px 10px;min-height:auto;font-size:12px" onclick="resetEQ()">Flat 0 dB</button>
+    <span>AudioPath (CMD 0x14 — Công tắc đường tiếng)</span>
+    <button class="secondary" style="padding:4px 8px;min-height:auto;font-size:11px" onclick="applyAudioPath()">Gửi AudioPath</button>
   </div>
-  <p class="small" style="margin-bottom:8px">Gain ±12 dB · Freq gợi ý · Q ≈ 0.707</p>
+  <div class="grid3" id="audioPathBtns"></div>
+
+  <div class="sec-title" style="margin-top:12px">PRE_VOL (CMD 0x87 — Volume số đầu vào)</div>
+  <div class="slider-row"><label>MIC0</label><input type="range" id="volMic0" min="-20" max="20" step="0.5" value="0"><span id="volMic0Val">0.0 dB</span></div>
+  <div class="slider-row"><label>MIC1</label><input type="range" id="volMic1" min="-20" max="20" step="0.5" value="0"><span id="volMic1Val">0.0 dB</span></div>
+  <div class="slider-row"><label>MIC2</label><input type="range" id="volMic2" min="-20" max="20" step="0.5" value="0"><span id="volMic2Val">0.0 dB</span></div>
+  <div class="slider-row"><label>MIC3</label><input type="range" id="volMic3" min="-20" max="20" step="0.5" value="0"><span id="volMic3Val">0.0 dB</span></div>
+  <div class="slider-row"><label>I2SL</label><input type="range" id="volI2sl" min="-20" max="20" step="0.5" value="0"><span id="volI2slVal">0.0 dB</span></div>
+  <div class="slider-row"><label>I2SR</label><input type="range" id="volI2sr" min="-20" max="20" step="0.5" value="0"><span id="volI2srVal">0.0 dB</span></div>
+
+  <div class="sec-title" style="margin-top:12px">Analog Volume — PGA0 ~ PGA3 (CMD 0x82)</div>
+  <div class="grid4">
+    <div><label class="small">PGA0 (dB)</label><input type="number" id="pga0" min="-12" max="24" step="0.5" value="0" style="width:100%"></div>
+    <div><label class="small">PGA1 (dB)</label><input type="number" id="pga1" min="-12" max="24" step="0.5" value="0" style="width:100%"></div>
+    <div><label class="small">PGA2 (dB)</label><input type="number" id="pga2" min="-12" max="24" step="0.5" value="0" style="width:100%"></div>
+    <div><label class="small">PGA3 (dB)</label><input type="number" id="pga3" min="-12" max="24" step="0.5" value="0" style="width:100%"></div>
+  </div>
+
+  <div class="sec-title" style="margin-top:12px">INV / Delay (Đảo pha CMD 0x14 EX 9..11 · Delay CMD 0x28)</div>
+  <div class="box">
+    <div class="row" style="justify-content:space-between;margin:2px 0">
+      <label><input type="checkbox" id="daclEn"> <b>DACL EN</b></label>
+      <label><input type="checkbox" id="daclInv"> INV</label>
+      <label>Delay <input type="number" id="daclDelay" min="0" max="100" step="0.5" value="0" style="width:62px"> ms</label>
+      <label>Max <input type="number" id="daclMax" min="0" max="100" step="1" value="0" style="width:58px"> ms</label>
+    </div>
+    <div class="row" style="justify-content:space-between;margin:6px 0 2px">
+      <label><input type="checkbox" id="dacrEn"> <b>DACR EN</b></label>
+      <label><input type="checkbox" id="dacrInv"> INV</label>
+      <label>Delay <input type="number" id="dacrDelay" min="0" max="100" step="0.5" value="0" style="width:62px"> ms</label>
+      <label>Max <input type="number" id="dacrMax" min="0" max="100" step="1" value="0" style="width:58px"> ms</label>
+    </div>
+    <div class="row" style="justify-content:space-between;margin:6px 0 2px">
+      <label><input type="checkbox" id="dacsEn"> <b>DACS EN</b></label>
+      <label><input type="checkbox" id="dacsInv"> INV</label>
+      <label>Delay <input type="number" id="dacsDelay" min="0" max="100" step="0.5" value="0" style="width:62px"> ms</label>
+      <label>Max <input type="number" id="dacsMax" min="0" max="100" step="1" value="0" style="width:58px"> ms</label>
+    </div>
+  </div>
+
+  <div class="sec-title" style="margin-top:12px">Other (Tính năng phụ)</div>
+  <div class="grid2">
+    <button class="toggle" id="btnVocalRemove" onclick="toggleOther('vocal')">消原唱 · Xóa lời (0x26)</button>
+    <button class="toggle" id="btnDucking" onclick="toggleOther('duck')">音乐闪避 · Ducking (0x27)</button>
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <button onclick="applyVol()">Áp dụng Volume + PGA + INV/Delay</button>
+  </div>
+</div>
+
+<!-- ===================== TAB: EQ 16 BAND (PTMIC - CMD 0x69) ===================== -->
+<div id="panel-eq" class="card hidden">
+  <div class="sec-title">
+    <span>EQ_PTMIC — 16 Band (CMD 0x69, EX 0..15)</span>
+    <button class="secondary" style="padding:5px 10px;min-height:auto;font-size:11.5px" onclick="resetEQ()">Flat 0 dB</button>
+  </div>
+  <p class="small" style="margin-bottom:8px">Chuẩn Little-Endian: [EX, EN, Type, Freq_L, Freq_H, Q_L, Q_H, Gain_L, Gain_H] · Q = 0.707 · Gain ±12 dB</p>
   <div id="eq-ptmic"></div>
   <div class="row" style="margin-top:10px">
     <button onclick="applyEQ()">Áp dụng EQ 16 Band</button>
   </div>
 </div>
 
-<!-- EQ MIC0 / MIC1 — 5 band mỗi mic (theo phần mềm gốc EQ_Mic01 Band0~4) -->
+<!-- ===================== TAB: EQ MIC01 / MIC23 (5 Band) ===================== -->
 <div id="panel-mic" class="card hidden">
   <div class="sec-title">
-    <span>EQ MIC0 (MIC01) — 5 Band</span>
-    <button class="secondary" style="padding:6px 10px;min-height:auto;font-size:12px" onclick="resetMicEQ(0)">Flat</button>
+    <span>EQ MIC01 — Có dây (CMD 0x64 · 5 Band)</span>
+    <button class="secondary" style="padding:4px 9px;min-height:auto;font-size:11px" onclick="resetMicEQ(0)">Mặc định</button>
   </div>
-  <p class="small">Type: P / LP / HP / LS / HS · Gain dB · Freq Hz · Q</p>
+  <p class="small">Type: 0=PeakNotch · 1=LF(LP) · 2=HF(HP) · 3=LS · 4=HS · Freq 15~20000 Hz · Q 0.2~60 · Gain -30~+30 dB</p>
   <div id="eq-mic0"></div>
 
-  <div class="sec-title" style="margin-top:16px">
-    <span>EQ MIC1 (MIC23) — 5 Band</span>
-    <button class="secondary" style="padding:6px 10px;min-height:auto;font-size:12px" onclick="resetMicEQ(1)">Flat</button>
+  <div class="sec-title" style="margin-top:14px">
+    <span>EQ MIC23 — Không dây (CMD 0x65 · 5 Band)</span>
+    <button class="secondary" style="padding:4px 9px;min-height:auto;font-size:11px" onclick="resetMicEQ(1)">Mặc định</button>
   </div>
   <div id="eq-mic1"></div>
 
   <div class="row" style="margin-top:12px">
-    <button onclick="applyMicEQ()">Áp dụng EQ MIC0 + MIC1</button>
+    <button onclick="applyMicEQ()">Áp dụng EQ MIC01 + MIC23</button>
   </div>
 </div>
 
-<!-- ECHO / REVERB — đồng bộ giao diện gốc KT0708E_1.5.4 -->
+<!-- ===================== TAB: EFFECT (Echo / Reverb) ===================== -->
 <div id="panel-echo" class="card hidden">
-  <div class="sec-title">Original sound · 原音音量</div>
-  <div class="row"><label style="min-width:100px">Dry_Level</label><input type="range" id="dryLevel" min="0" max="127" value="106"><span id="dryLevelVal">106</span></div>
-  <div class="row"><label style="min-width:100px">Wet_Level</label><input type="range" id="wetLevel" min="0" max="127" value="105"><span id="wetLevelVal">105</span></div>
-  <div class="row"><label style="min-width:100px">Pre_Delay</label><input type="range" id="preDelay" min="0" max="100" value="15"><span id="preDelayVal">15</span></div>
-
-  <div class="sec-title" style="margin-top:14px">
-    <span>Echo</span>
-    <label style="font-weight:600"><input type="checkbox" id="echoEN" checked> EN</label>
-  </div>
-  <div class="row"><label style="min-width:100px">Wet_Ratio</label><input type="range" id="echoWet" min="0" max="127" value="110"><span id="echoWetVal">110</span></div>
-  <div class="row"><label style="min-width:100px">Loop_Ratio</label><input type="range" id="echoLoop" min="0" max="127" value="43"><span id="echoLoopVal">43</span></div>
-  <div class="row"><label style="min-width:100px">Delay</label><input type="range" id="echoDelay" min="0" max="127" value="40"><span id="echoDelayVal">40</span></div>
-  <div class="row"><label style="min-width:100px">MAX_Delay</label><input type="range" id="echoMaxDelay" min="0" max="127" value="60"><span id="echoMaxDelayVal">60</span></div>
-
-  <div class="sec-title" style="margin-top:14px">
-    <span>Reverb</span>
-    <label style="font-weight:600"><input type="checkbox" id="revEN" checked> EN</label>
-  </div>
-  <div class="row"><label style="min-width:110px">Spread</label><input type="range" id="revSpread" min="0" max="127" value="63"><span id="revSpreadVal">63</span></div>
-  <div class="row"><label style="min-width:110px">Daming</label><input type="range" id="revDamp" min="0" max="127" value="26"><span id="revDampVal">26</span></div>
-  <div class="row"><label style="min-width:110px">RoomSize</label><input type="range" id="revRoom" min="0" max="255" value="151"><span id="revRoomVal">151</span></div>
-  <div class="row"><label style="min-width:110px">RevTime</label><input type="range" id="revTime" min="0" max="127" value="0"><span id="revTimeVal">0</span></div>
-  <div class="row"><label style="min-width:110px">Early_Level</label><input type="range" id="revEarly" min="0" max="255" value="42"><span id="revEarlyVal">42</span></div>
-  <div class="row"><label style="min-width:110px">Tail_Level</label><input type="range" id="revTail" min="0" max="255" value="220"><span id="revTailVal">220</span></div>
-  <div class="row"><label style="min-width:110px">Reverb_Level</label><input type="range" id="revLevel" min="0" max="127" value="8"><span id="revLevelVal">8</span></div>
-  <div class="row"><label style="min-width:110px">Record_Level</label><input type="range" id="revRecord" min="0" max="127" value="80"><span id="revRecordVal">80</span></div>
-  <div class="row">
-    <label style="min-width:110px">Lpf_InputBand</label>
-    <input type="range" id="revLpf" min="0" max="127" value="29"><span id="revLpfVal">29</span>
-    <label><input type="checkbox" id="revLpfEN" checked> EN</label>
-  </div>
-  <div class="row">
-    <label style="min-width:110px">Hpf_InputBand</label>
-    <input type="range" id="revHpf" min="0" max="127" value="23"><span id="revHpfVal">23</span>
-    <label><input type="checkbox" id="revHpfEN" checked> EN</label>
+  <div class="sec-title">Original sound · 原音音量 (CMD 0x90)</div>
+  <div class="box">
+    <div class="rev-row">
+      <input type="range" id="dryLevel" min="0" max="127" value="100">
+      <input type="number" id="dryLevelNum" min="0" max="127" value="100">
+      <span class="rev-lbl">Dry_Level</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="wetLevel" min="0" max="127" value="105">
+      <input type="number" id="wetLevelNum" min="0" max="127" value="105">
+      <span class="rev-lbl">Wet_Level</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="preDelay" min="0" max="100" value="15">
+      <input type="number" id="preDelayNum" min="0" max="100" value="15">
+      <span class="rev-lbl">Pre_Delay</span>
+    </div>
   </div>
 
-  <div class="row" style="margin-top:12px">
-    <button onclick="applyEffects()">Áp dụng Echo / Reverb</button>
+  <div class="sec-title" style="margin-top:12px">
+    <span>Reverb (CMD 0x1F)</span>
+    <button type="button" class="en-pill on" id="revENBtn" onclick="toggleRevPill('revEN')">EN</button>
+    <input type="checkbox" id="revEN" checked class="hidden">
+  </div>
+  <div class="box">
+    <div class="rev-row">
+      <input type="range" id="revSpread" min="0" max="127" value="63">
+      <input type="number" id="revSpreadNum" min="0" max="127" value="63">
+      <span class="rev-lbl">Spread (扩散系数)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revDamp" min="0" max="127" value="20">
+      <input type="number" id="revDampNum" min="0" max="127" value="20">
+      <span class="rev-lbl">Damping (阻尼)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revRoom" min="0" max="255" value="160">
+      <input type="number" id="revRoomNum" min="0" max="255" value="160">
+      <span class="rev-lbl">RoomSize (空间)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revTime" min="0" max="127" value="56">
+      <input type="number" id="revTimeNum" min="0" max="127" value="56">
+      <span class="rev-lbl">RevTime (持续时间)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revEarly" min="0" max="255" value="40">
+      <input type="number" id="revEarlyNum" min="0" max="255" value="40">
+      <span class="rev-lbl">Early_Level (前期反射)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revTail" min="0" max="255" value="185">
+      <input type="number" id="revTailNum" min="0" max="255" value="185">
+      <span class="rev-lbl">Tail_Level (后期反射)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revLevel" min="0" max="127" value="24">
+      <input type="number" id="revLevelNum" min="0" max="127" value="24">
+      <span class="rev-lbl">Reverb_Level (混响大小)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revRecord" min="0" max="127" value="80">
+      <input type="number" id="revRecordNum" min="0" max="127" value="80">
+      <span class="rev-lbl">Record_Level (录音大小)</span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revLpf" min="0" max="127" value="25">
+      <input type="number" id="revLpfNum" min="0" max="127" value="25">
+      <span class="rev-lbl">Lpf_InputBand <button type="button" class="en-pill on" id="revLpfENBtn" onclick="toggleRevPill('revLpfEN')">EN</button><input type="checkbox" id="revLpfEN" checked class="hidden"></span>
+    </div>
+    <div class="rev-row">
+      <input type="range" id="revHpf" min="0" max="127" value="25">
+      <input type="number" id="revHpfNum" min="0" max="127" value="25">
+      <span class="rev-lbl">Hpf_InputBand <button type="button" class="en-pill on" id="revHpfENBtn" onclick="toggleRevPill('revHpfEN')">EN</button><input type="checkbox" id="revHpfEN" checked class="hidden"></span>
+    </div>
+  </div>
+
+  <div class="sec-title" style="margin-top:12px">
+    <span>Echo (CMD 0x20)</span>
+    <label><input type="checkbox" id="echoEN" checked> EN</label>
+  </div>
+  <div class="box">
+    <div class="slider-row"><label>Wet_Ratio</label><input type="range" id="echoWet" min="0" max="127" value="110"><span id="echoWetVal">110</span></div>
+    <div class="slider-row"><label>Loop_Ratio</label><input type="range" id="echoLoop" min="0" max="127" value="43"><span id="echoLoopVal">43</span></div>
+    <div class="slider-row"><label>Delay</label><input type="range" id="echoDelay" min="0" max="127" value="40"><span id="echoDelayVal">40</span></div>
+    <div class="slider-row"><label>MAX_Delay</label><input type="range" id="echoMaxDelay" min="0" max="127" value="60"><span id="echoMaxDelayVal">60</span></div>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <button onclick="applyEffects()">Áp dụng Reverb / Echo</button>
     <button class="secondary" onclick="resetEffects()">Khôi phục mặc định ảnh</button>
   </div>
 </div>
 
-<!-- VOLUME — PRE_VOL theo giao diện gốc -->
-<div id="panel-vol" class="card hidden">
-  <div class="sec-title">PRE_VOL (AudioPath)</div>
-  <p class="small" style="margin-bottom:8px">Theo phần mềm gốc: MIC0 / MIC1 / MIC2 / MIC3 / I2SL / I2SR</p>
-  <div class="row"><label style="min-width:70px">MIC0</label><input type="range" id="volMic0" min="-20" max="20" step="0.5" value="0"><span id="volMic0Val">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">MIC1</label><input type="range" id="volMic1" min="-20" max="20" step="0.5" value="0"><span id="volMic1Val">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">MIC2</label><input type="range" id="volMic2" min="-20" max="20" step="0.5" value="0"><span id="volMic2Val">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">MIC3</label><input type="range" id="volMic3" min="-20" max="20" step="0.5" value="0"><span id="volMic3Val">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">I2SL</label><input type="range" id="volI2sl" min="-20" max="20" step="0.5" value="0"><span id="volI2slVal">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">I2SR</label><input type="range" id="volI2sr" min="-20" max="20" step="0.5" value="0"><span id="volI2srVal">0.0 dB</span></div>
-
-  <div class="sec-title" style="margin-top:14px">Analog Volume (PGA)</div>
-  <div class="row"><label style="min-width:70px">PGA0</label><input type="range" id="pga0" min="-12" max="12" step="0.5" value="0"><span id="pga0Val">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">PGA1</label><input type="range" id="pga1" min="-12" max="12" step="0.5" value="0"><span id="pga1Val">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">PGA2</label><input type="range" id="pga2" min="-12" max="12" step="0.5" value="0"><span id="pga2Val">0.0 dB</span></div>
-  <div class="row"><label style="min-width:70px">PGA3</label><input type="range" id="pga3" min="-12" max="12" step="0.5" value="0"><span id="pga3Val">0.0 dB</span></div>
-
-  <div class="sec-title" style="margin-top:14px">DRC / Limiter</div>
-  <div class="row"><label style="min-width:100px">Threshold</label><input type="range" id="drcTh" min="0" max="24" value="12"><span id="drcThVal">12 dB</span></div>
-  <div class="row"><label style="min-width:100px">Ratio</label><input type="range" id="drcRatio" min="1" max="20" value="4"><span id="drcRatioVal">4:1</span></div>
-
-  <div class="row" style="margin-top:12px"><button onclick="applyVol()">Áp dụng Volume</button></div>
+<!-- ===================== TAB: HOWLING (Chống hú) ===================== -->
+<div id="panel-howling" class="card hidden">
+  <div class="sec-title">Chống hú — Dịch tần (CMD 0x55)</div>
+  <div class="row">
+    <label><input type="checkbox" id="shiftEn"> Bật dịch tần (Freq Shift)</label>
+    <label>Giá trị <input type="number" id="shiftVal" min="0" max="10" value="5" style="width:60px"> Hz</label>
+  </div>
+  <div class="sec-title" style="margin-top:10px">Notch Filter — Ức chế hú (CMD 0x58)</div>
+  <div class="row">
+    <label><input type="checkbox" id="notchEn"> Bật Notch</label>
+    <label>Độ sâu <input type="number" id="notchDepth" min="0" max="30" value="12" style="width:60px"> dB</label>
+  </div>
+  <div class="sec-title" style="margin-top:10px">Ép âm lượng chống hú (CMD 0x59)</div>
+  <div class="row">
+    <label><input type="checkbox" id="hVolEn"> Bật Suppress Volume</label>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="applyHowling()">Áp dụng Howling</button>
+  </div>
 </div>
 
-<!-- SYSTEM -->
-<div id="panel-sys" class="card hidden">
-  <div class="row"><button onclick="cmdReadModel()">Đọc Model Chip</button></div>
-  <div class="row"><button onclick="cmdReadVersion()">Đọc Version FW / Effect</button></div>
-  <div class="row"><button onclick="cmdReadUID()">Đọc UID chip</button></div>
-  <div class="row"><button class="secondary" onclick="cmdTryPassword()">Thử gửi Password (chỉ khi cần)</button></div>
-  <p class="small" style="margin-top:8px">Hầu hết bo KT0708E hiện tại không bắt buộc password. Chỉ dùng nút trên nếu chip trả lỗi 0xE8.</p>
+<!-- ===================== TAB: NOISE GATE (CMD 0x96) ===================== -->
+<div id="panel-gate" class="card hidden">
+  <div class="sec-title">Noise Gate (CMD 0x96 — EX 0..8)</div>
+  <div class="row">
+    <label>Kênh
+      <select id="ngChannel">
+        <option value="0">MIC0 (EX 0)</option>
+        <option value="1">MIC1 (EX 1)</option>
+        <option value="2">MIC2 (EX 2)</option>
+        <option value="3">MIC3 (EX 3)</option>
+        <option value="4">I2SL (EX 4)</option>
+        <option value="5">I2SR (EX 5)</option>
+        <option value="6">DACL (EX 6)</option>
+        <option value="7">DACR (EX 7)</option>
+        <option value="8">DACS (EX 8)</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="ngEn"> EN</label>
+  </div>
+  <div class="slider-row"><label>Threshold</label><input type="range" id="ngTh" min="-90" max="0" value="-60"><span id="ngThVal">-60 dB</span></div>
+  <div class="slider-row"><label>Attack</label><input type="range" id="ngAtk" min="1" max="200" value="10"><span id="ngAtkVal">10 ms</span></div>
+  <div class="slider-row"><label>Release</label><input type="range" id="ngRel" min="10" max="1000" value="150"><span id="ngRelVal">150 ms</span></div>
+  <div class="row" style="margin-top:10px">
+    <button onclick="applyNoiseGate()">Áp dụng NoiseGate</button>
+  </div>
 </div>
 
-<!-- LOG -->
+<!-- ===================== TAB: REG / SYSTEM ===================== -->
+<div id="panel-reg" class="card hidden">
+  <div class="sec-title">Đọc thông tin hệ thống</div>
+  <div class="row">
+    <button onclick="cmdReadModel()">Model (0x01)</button>
+    <button onclick="cmdReadVersion()">FW / Proto (0x05..07)</button>
+    <button onclick="cmdReadCpuRam()">CPU / RAM (0x09)</button>
+    <button onclick="cmdReadUID()">UID (0x0D)</button>
+  </div>
+  <div class="sec-title" style="margin-top:12px">Đọc / Ghi thanh ghi nội bộ (CMD 0xB4)</div>
+  <div class="row">
+    <label>Addr (Hex) <input type="text" id="regAddr" value="0x0000" style="width:90px"></label>
+    <label>Val (Hex) <input type="text" id="regVal" value="0x0000" style="width:90px"></label>
+  </div>
+  <div class="row">
+    <button class="secondary" onclick="cmdReadReg()">Đọc REG</button>
+    <button onclick="cmdWriteReg()">Ghi REG</button>
+    <button class="secondary" onclick="cmdTryPassword()">Thử Password (0x03)</button>
+  </div>
+</div>
+
+<!-- ===================== TAB: LOG ===================== -->
 <div id="panel-log" class="card hidden">
-  <div class="log" id="logBox">Sẵn sàng.\n1. Cắm OTG + dây USB data vào bo KT0708E\n2. Bấm Kết nối → chọn cổng\n3. Bấm Đọc thẳng chip (Force Read đang bật)\n</div>
-  <div class="row"><button class="secondary" onclick="clearLog()">Xóa log</button></div>
+  <div class="log" id="logBox">Sẵn sàng — KT0708E DSP Studio v2.0 (chuẩn Little-Endian).\n</div>
+  <div class="row" style="margin-top:8px">
+    <button class="secondary" onclick="clearLog()">Xóa log</button>
+  </div>
 </div>
 
-<p class="footer">
-  Protocol lấy từ F86 CONTROL.exe · EQ_PTMIC tối đa 16 band<br>
-  Mở bằng Chrome / Edge · Có thể “Thêm vào màn hình chính” để dùng như APK
-</p>
+<p class="footer">KT0708E DSP Studio v2.0 · Đồng bộ kt_protocol.xlsx & F86 CONTROL.exe<br>Mở bằng Chrome / Edge để kết nối Web Serial · Có thể cài làm PWA</p>
 
 <script>
-/* ===================== PROTOCOL KT0708E ===================== */
-function sum8(arr){ let s=0; for(const b of arr) s=(s+b)&0xFF; return s; }
+/* ===================== PROTOCOL HELPERS (LITTLE-ENDIAN) ===================== */
+function sum8inv(arr){
+  // Theo kt_protocol.xlsx: SUM từ LEN đến byte cuối trước checksum, rồi đảo bit (~sum & 0xFF)
+  let s=0;
+  for(const b of arr) s=(s+b)&0xFF;
+  return (~s)&0xFF;
+}
+function u16le(v){ v=Math.round(v)&0xFFFF; return [v&0xFF, (v>>8)&0xFF]; }
+function i16le(v){ v=Math.round(v); if(v<0) v+=0x10000; return [v&0xFF, (v>>8)&0xFF]; }
+
 function buildFrame(type, cmd, params=[]){
   const body=[type, cmd, ...params];
-  const len=body.length+1;
-  const frame=[0x5A,0xA5,len,...body];
-  frame.push(sum8(frame));
-  return new Uint8Array(frame);
+  const len=body.length+1; // gồm Type..Params + Checksum
+  const payload=[len, ...body];
+  const chk=sum8inv(payload);
+  return new Uint8Array([0x5A, 0xA5, ...payload, chk]);
 }
 function parseFrame(buf){
   if(buf.length<5 || buf[0]!==0xA5 || buf[1]!==0x5A) return null;
   const len=buf[2];
   if(buf.length<3+len) return null;
   const type=buf[3], cmd=buf[4];
-  const data=Array.from(buf.slice(5,3+len-1));
+  const data=Array.from(buf.slice(5, 3+len-1));
   const chk=buf[3+len-1];
-  return {type,cmd,data,ok: chk===sum8(buf.slice(0,3+len-1))};
+  const checkPayload=buf.slice(2, 3+len-1);
+  return {type, cmd, data, ok: chk===sum8inv(checkPayload)};
 }
 
 /* ===================== SERIAL ===================== */
 let port=null, reader=null, writer=null, rxBuffer=[];
 const logBox=document.getElementById('logBox');
 function log(msg){
+  if(!document.getElementById('chkLogEn').checked) return;
   const t=new Date().toLocaleTimeString();
   logBox.textContent+=`[${t}] ${msg}\n`;
   logBox.scrollTop=logBox.scrollHeight;
@@ -258,30 +443,26 @@ function isSafari(){
 }
 async function connect(){
   if(!('serial' in navigator)){
-    if(isSafari()){
-      alert('Safari không hỗ trợ Web Serial.\n\n• iPhone/iPad: cài Chrome hoặc Edge, mở lại file này.\n• Mac: dùng Chrome hoặc Edge.\n\nGiao diện EQ vẫn dùng được trên Safari.');
-      document.getElementById('safariBox').style.display='block';
-    }else{
-      alert('Trình duyệt không hỗ trợ Web Serial.\nDùng Chrome hoặc Edge (Android / PC / Mac).');
-    }
+    alert('Trình duyệt không hỗ trợ Web Serial. Dùng Chrome hoặc Edge.');
+    document.getElementById('safariBox').style.display='block';
     return;
   }
   try{
     port=await navigator.serial.requestPort();
     const baud=parseInt(document.getElementById('baudSelect').value)||115200;
-    await port.open({baudRate:baud, dataBits:8, stopBits:1, parity:'none', flowControl:'none'});
+    await port.open({baudRate:baud, dataBits:8, stopBits:1, parity:'none'});
     writer=port.writable.getWriter();
     reader=port.readable.getReader();
     setConnected(true, baud);
     log('Kết nối OK • Baud '+baud);
     readLoop();
     if(document.getElementById('chkBypass').checked){
-      setTimeout(()=>forceReadChip(), 350);
+      setTimeout(()=>forceReadChip(), 300);
     }
   }catch(e){
     log('Lỗi kết nối: '+e.message);
-    document.getElementById('connStatus').textContent='Lỗi: '+e.message;
-    document.getElementById('connStatus').className='status err';
+    const st=document.getElementById('connStatus');
+    st.textContent='Lỗi: '+e.message; st.className='status err';
   }
 }
 async function disconnect(){
@@ -299,34 +480,22 @@ function setConnected(on, baud){
   document.getElementById('btnDisconnect').disabled=!on;
   document.getElementById('btnReadChip').disabled=!on;
   document.getElementById('btnSaveChip').disabled=!on;
-  document.getElementById('btnExport').disabled=!on;
   const st=document.getElementById('connStatus');
-  if(on){
-    st.textContent='Đã kết nối • '+baud;
-    st.className='status ok';
-  }else{
-    st.textContent='Chưa kết nối';
-    st.className='status warn';
-  }
+  st.textContent=on ? ('Đã kết nối • '+baud) : 'Chưa kết nối';
+  st.className=on ? 'status ok' : 'status warn';
 }
 async function readLoop(){
   while(port && reader){
     try{
       const {value, done}=await reader.read();
       if(done) break;
-      if(value){
-        for(const b of value) rxBuffer.push(b);
-        processRx();
-      }
+      if(value){ for(const b of value) rxBuffer.push(b); processRx(); }
     }catch(e){ log('Read error: '+e.message); break; }
   }
 }
 function processRx(){
   while(rxBuffer.length>=5){
-    let idx=-1;
-    for(let i=0;i<rxBuffer.length-1;i++){
-      if(rxBuffer[i]===0xA5 && rxBuffer[i+1]===0x5A){ idx=i; break; }
-    }
+    let idx=rxBuffer.findIndex((b,i)=>b===0xA5 && rxBuffer[i+1]===0x5A);
     if(idx<0){ rxBuffer=[]; return; }
     if(idx>0) rxBuffer=rxBuffer.slice(idx);
     if(rxBuffer.length<3) return;
@@ -336,65 +505,117 @@ function processRx(){
     rxBuffer=rxBuffer.slice(3+len);
     const p=parseFrame(frame);
     if(p){
-      log(`RX CMD=0x${p.cmd.toString(16)} type=0x${p.type.toString(16)} data=[${p.data.map(x=>x.toString(16).padStart(2,'0')).join(' ')}] ${p.ok?'OK':'CHK-FAIL'}`);
+      log(`RX << CMD=0x${p.cmd.toString(16).padStart(2,'0')} data=[${p.data.map(x=>x.toString(16).padStart(2,'0')).join(' ')}] ${p.ok?'OK':'CHK!'}`);
       handleResponse(p);
     }
   }
 }
 async function sendFrame(type, cmd, params=[]){
-  if(!writer){ log('Chưa kết nối'); return; }
   const frame=buildFrame(type, cmd, params);
-  log('TX ['+Array.from(frame).map(b=>b.toString(16).padStart(2,'0')).join(' ')+']');
+  log('TX >> ['+Array.from(frame).map(b=>b.toString(16).padStart(2,'0')).join(' ')+']');
+  if(!writer) return;
   await writer.write(frame);
 }
 
-/* ===================== HIGH LEVEL CMDs ===================== */
+/* ===================== HIGH LEVEL COMMANDS ===================== */
+let fwStr='--', protoStr='--';
 async function cmdReadModel(){ await sendFrame(0x00, 0x01); }
 async function cmdReadVersion(){
-  await sendFrame(0x00, 0x05); await delay(60);
-  await sendFrame(0x00, 0x06); await delay(60);
+  await sendFrame(0x00, 0x05); await delay(40);
   await sendFrame(0x00, 0x07);
 }
+async function cmdReadCpuRam(){ await sendFrame(0x00, 0x09); }
 async function cmdReadUID(){ await sendFrame(0x00, 0x0D); }
-async function cmdTryPassword(){
-  // Example password from protocol notes (often ignored)
-  await sendFrame(0x01, 0x03, [0x4B,0x54,0x66,0x88]);
-  log('Đã gửi password thử');
-}
+async function cmdTryPassword(){ await sendFrame(0x01, 0x03, [0x4B,0x54,0x66,0x88]); }
+
 function handleResponse(p){
   if(p.cmd===0x01 && p.data.length){
-    const str=String.fromCharCode(...p.data.filter(c=>c>=32&&c<127));
-    log('→ Model: '+str);
+    log('→ Chip Model: '+String.fromCharCode(...p.data.filter(c=>c>=32&&c<127)));
   }
-  if([0x05,0x06,0x07].includes(p.cmd)){
-    log('→ Version bytes: '+p.data.join('.'));
+  if(p.cmd===0x05 && p.data.length>=2){
+    fwStr=`V${p.data[0]}.${String(p.data[1]).padStart(2,'0')}`;
+    document.getElementById('fwInfo').textContent=`FW: ${fwStr} | Giao thức: ${protoStr}`;
   }
-  if([0xe1,0xe2,0xe8].includes(p.type)){
-    log('→ Chip lỗi type=0x'+p.type.toString(16)+' (có thể cần password)');
+  if(p.cmd===0x07 && p.data.length>=2){
+    protoStr=`V${p.data[0]}.${String(p.data[1]).padStart(2,'0')}`;
+    document.getElementById('fwInfo').textContent=`FW: ${fwStr} | Giao thức: ${protoStr}`;
+  }
+  if(p.cmd===0x09 && p.data.length>=4){
+    // Định dạng từ F86 log: 8d 00 c0 00 46 00 60 00 ...
+    const cpu=p.data[0]%101, ram=p.data[2]%101;
+    document.getElementById('cpuText').textContent=`CPU: ${cpu}%`;
+    document.getElementById('ramText').textContent=`RAM: ${ram}%`;
+    document.getElementById('cpuBar').style.width=cpu+'%';
+    document.getElementById('ramBar').style.width=ram+'%';
   }
 }
 
-/* ===================== FORCE READ (NO PASS) ===================== */
 async function forceReadChip(){
-  log('=== FORCE READ — bỏ mật khẩu ===');
-  await cmdReadModel(); await delay(70);
-  await cmdReadVersion(); await delay(70);
-  // Probe common blocks
-  for(const cmd of [0x14,0x1F,0x20,0x28,0x64,0x65,0x69,0x6E,0x6F,0x73,0x80,0xB8]){
-    await sendFrame(0x00, cmd, [0x00]);
-    await delay(45);
-  }
-  // Read all 16 PTMIC bands (CMD 0x69, EX 0..15)
+  log('=== SYNC / FORCE READ ===');
+  await cmdReadModel(); await delay(50);
+  await cmdReadVersion(); await delay(50);
+  await cmdReadCpuRam(); await delay(50);
   for(let b=0;b<16;b++){
     await sendFrame(0x00, 0x69, [b]);
-    await delay(35);
+    await delay(25);
   }
-  log('Đã gửi chuỗi đọc. Xem Log để lấy dữ liệu trả về.');
+  log('Đã gửi chuỗi SYNC.');
 }
 
-/* ===================== 16 BAND EQ UI ===================== */
-const BAND_FREQ = [40,63,100,160,250,400,630,1000,1600,2500,4000,6300,8000,10000,12500,16000];
+/* ===================== AUDIOPATH (CMD 0x14 EX 0..8) ===================== */
+const AUDIO_PATHS = ['MIC0','MIC1','MIC2','MIC3','I2SL','I2SR','DACL','DACR','DACS'];
+const audioPathState = new Array(9).fill(1);
+function buildAudioPath(){
+  const el=document.getElementById('audioPathBtns');
+  el.innerHTML='';
+  AUDIO_PATHS.forEach((name,i)=>{
+    const btn=document.createElement('button');
+    btn.className='toggle on';
+    btn.textContent=name;
+    btn.onclick=()=>{
+      audioPathState[i]=audioPathState[i]?0:1;
+      btn.classList.toggle('on', !!audioPathState[i]);
+      sendFrame(0x01, 0x14, [i, audioPathState[i]]);
+    };
+    el.appendChild(btn);
+  });
+}
+async function applyAudioPath(){
+  for(let i=0;i<9;i++){
+    await sendFrame(0x01, 0x14, [i, audioPathState[i]]);
+    await delay(20);
+  }
+  log('Đã gửi AudioPath (CMD 0x14 EX 0..8).');
+}
 
+/* ===================== OTHER (Xóa lời / Ducking) ===================== */
+const otherState={vocal:0, duck:0};
+function toggleOther(key){
+  otherState[key]=otherState[key]?0:1;
+  if(key==='vocal'){
+    document.getElementById('btnVocalRemove').classList.toggle('warn-on', !!otherState.vocal);
+    sendFrame(0x01, 0x26, [otherState.vocal]);
+  }else{
+    document.getElementById('btnDucking').classList.toggle('warn-on', !!otherState.duck);
+    sendFrame(0x01, 0x27, [otherState.duck]);
+  }
+}
+
+/* ===================== EQ HELPER (CHUẨN LITTLE-ENDIAN) ===================== */
+async function sendEqBand(cmd, bandIdx, en, type, freqHz, qVal, gainDb){
+  const payload=[
+    bandIdx & 0xFF,
+    en ? 1 : 0,
+    type & 0xFF,
+    ...u16le(Math.min(20000, Math.max(15, freqHz))),
+    ...u16le(Math.min(60000, Math.max(200, Math.round(qVal*1000)))),
+    ...i16le(Math.min(300, Math.max(-300, Math.round(gainDb*10))))
+  ];
+  await sendFrame(0x01, cmd, payload);
+}
+
+/* ===================== 16 BAND EQ (PTMIC - CMD 0x69) ===================== */
+const BAND_FREQ = [40,63,100,160,250,400,630,1000,1600,2500,4000,6300,8000,10000,12500,16000];
 function buildEQ(){
   const el=document.getElementById('eq-ptmic');
   el.innerHTML='';
@@ -402,65 +623,54 @@ function buildEQ(){
     const label=f>=1000?(f/1000)+'k':f;
     const div=document.createElement('div');
     div.className='eq-band';
-    div.innerHTML=`<span>${label}</span><input type="range" min="-12" max="12" value="0" step="0.5" id="eq${i}"><span id="eqv${i}">0</span>`;
+    div.innerHTML=`<span>${label}</span><input type="range" min="-12" max="12" value="0" step="0.5" id="eq${i}"><span id="eqv${i}">0 dB</span>`;
     el.appendChild(div);
-    div.querySelector('input').oninput=e=>{ document.getElementById('eqv'+i).textContent=e.target.value; };
+    div.querySelector('input').oninput=e=>{ document.getElementById('eqv'+i).textContent=e.target.value+' dB'; };
   });
 }
 function resetEQ(){
   for(let i=0;i<16;i++){
     const inp=document.getElementById('eq'+i);
-    if(inp){ inp.value=0; document.getElementById('eqv'+i).textContent='0'; }
+    if(inp){ inp.value=0; document.getElementById('eqv'+i).textContent='0 dB'; }
   }
 }
-function getEQGains(){
-  const g=[];
-  for(let i=0;i<16;i++) g.push(parseFloat(document.getElementById('eq'+i).value)||0);
-  return g;
-}
+function getEQGains(){ return BAND_FREQ.map((_,i)=>parseFloat(document.getElementById('eq'+i).value)||0); }
 async function applyEQ(){
   const gains=getEQGains();
-  log('Áp dụng EQ 16 band: ['+gains.join(', ')+'] dB');
   for(let b=0;b<16;b++){
-    const gain=gains[b];
-    const freq=BAND_FREQ[b];
-    const freqH=(freq>>8)&0xFF, freqL=freq&0xFF;
-    const gByte=Math.round((gain+12)*10);
-    await sendFrame(0x01, 0x69, [b, 0x01, 0x00, freqH, freqL, gByte&0xFF, 0x02, 0xC3]); // Q~0.707
-    await delay(40);
+    await sendEqBand(0x69, b, 1, 0, BAND_FREQ[b], 0.707, gains[b]);
+    await delay(30);
   }
-  log('Đã gửi 16 band.');
+  log('Đã gửi EQ_PTMIC 16 band (chuẩn Little-Endian).');
 }
 
-/* ===================== EQ MIC0 / MIC1 — 5 band ===================== */
-// Theo phần mềm gốc: EQ_Mic01 Band0~4 — EN, Type(P/LP/HP/LS/HS), Gain, Freq, Q
+/* ===================== EQ MIC01 (0x64) / MIC23 (0x65) — 5 BAND ===================== */
 const MIC_BAND_DEFAULTS = [
   {en:1, type:0, gain:-3.0, freq:350, q:0.707},
   {en:1, type:0, gain:-3.9, freq:8000, q:0.707},
   {en:1, type:0, gain:-3.0, freq:13000, q:0.707},
-  {en:0, type:0, gain:0, freq:1000, q:0.707},
-  {en:0, type:0, gain:0, freq:2000, q:0.707}
+  {en:0, type:0, gain:0.0, freq:1000, q:0.707},
+  {en:0, type:0, gain:0.0, freq:2000, q:0.707}
 ];
-const TYPE_NAMES = ['P','LP','HP','LS','HS'];
-
+const TYPE_NAMES = ['PeakNotch','LF(LP)','HF(HP)','LS','HS'];
 function buildMicEQ(containerId, prefix){
   const el=document.getElementById(containerId);
   el.innerHTML='';
   for(let b=0;b<5;b++){
     const d=MIC_BAND_DEFAULTS[b];
     const box=document.createElement('div');
-    box.style.cssText='border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0';
+    box.className='box';
     box.innerHTML=`
-      <div class="row" style="margin:0 0 4px">
+      <div class="row" style="margin:0 0 4px;justify-content:space-between">
         <strong style="font-size:12px">Band ${b}</strong>
         <label><input type="checkbox" id="${prefix}_en${b}" ${d.en?'checked':''}> EN</label>
-        <select id="${prefix}_type${b}" style="padding:4px 6px;font-size:12px">
+        <select id="${prefix}_type${b}" style="padding:3px 6px;font-size:11.5px">
           ${TYPE_NAMES.map((n,i)=>`<option value="${i}" ${i===d.type?'selected':''}>${n}</option>`).join('')}
         </select>
       </div>
-      <div class="row"><label style="min-width:50px">Gain</label><input type="range" id="${prefix}_g${b}" min="-12" max="12" step="0.1" value="${d.gain}"><span id="${prefix}_gv${b}">${d.gain.toFixed(1)} dB</span></div>
-      <div class="row"><label style="min-width:50px">Freq</label><input type="range" id="${prefix}_f${b}" min="20" max="20000" value="${d.freq}"><span id="${prefix}_fv${b}">${d.freq} Hz</span></div>
-      <div class="row"><label style="min-width:50px">Q</label><input type="range" id="${prefix}_q${b}" min="0.1" max="10" step="0.001" value="${d.q}"><span id="${prefix}_qv${b}">${d.q.toFixed(3)}</span></div>
+      <div class="slider-row"><label>Gain</label><input type="range" id="${prefix}_g${b}" min="-12" max="12" step="0.1" value="${d.gain}"><span id="${prefix}_gv${b}">${d.gain.toFixed(1)} dB</span></div>
+      <div class="slider-row"><label>Freq</label><input type="range" id="${prefix}_f${b}" min="15" max="20000" value="${d.freq}"><span id="${prefix}_fv${b}">${d.freq} Hz</span></div>
+      <div class="slider-row"><label>Q</label><input type="range" id="${prefix}_q${b}" min="0.2" max="10" step="0.001" value="${d.q}"><span id="${prefix}_qv${b}">${d.q.toFixed(3)}</span></div>
     `;
     el.appendChild(box);
     document.getElementById(`${prefix}_g${b}`).oninput=e=>{ document.getElementById(`${prefix}_gv${b}`).textContent=parseFloat(e.target.value).toFixed(1)+' dB'; };
@@ -473,9 +683,9 @@ function resetMicEQ(which){
   MIC_BAND_DEFAULTS.forEach((d,b)=>{
     document.getElementById(`${prefix}_en${b}`).checked=!!d.en;
     document.getElementById(`${prefix}_type${b}`).value=d.type;
-    const g=document.getElementById(`${prefix}_g${b}`); g.value=d.gain; g.dispatchEvent(new Event('input'));
-    const f=document.getElementById(`${prefix}_f${b}`); f.value=d.freq; f.dispatchEvent(new Event('input'));
-    const q=document.getElementById(`${prefix}_q${b}`); q.value=d.q; q.dispatchEvent(new Event('input'));
+    for(const [k,v] of [['g',d.gain],['f',d.freq],['q',d.q]]){
+      const el=document.getElementById(`${prefix}_${k}${b}`); el.value=v; el.dispatchEvent(new Event('input'));
+    }
   });
 }
 function getMicBand(prefix, b){
@@ -488,226 +698,193 @@ function getMicBand(prefix, b){
   };
 }
 async function applyMicEQ(){
-  // CMD 0x64 = EQ_MIC01 (MIC0), CMD 0x65 = EQ_MIC23 (MIC1) — 5 band (0..4)
-  for(const [cmd, prefix, name] of [[0x64,'m0','MIC0'],[0x65,'m1','MIC1']]){
-    log(`Gửi EQ ${name} 5 band...`);
+  for(const [cmd, prefix, name] of [[0x64,'m0','MIC01 (có dây)'],[0x65,'m1','MIC23 (không dây)']]){
     for(let b=0;b<5;b++){
-      const p=getMicBand(prefix,b);
-      const freqH=(p.freq>>8)&0xFF, freqL=p.freq&0xFF;
-      const gByte=Math.round((p.gain+12)*10);
-      const qInt=Math.round(p.q*1000); // 0.707 → 707
-      const qH=(qInt>>8)&0xFF, qL=qInt&0xFF;
-      await sendFrame(0x01, cmd, [b, p.en, p.type, freqH, freqL, gByte&0xFF, qH, qL]);
-      await delay(35);
+      const p=getMicBand(prefix, b);
+      await sendEqBand(cmd, b, p.en, p.type, p.freq, p.q, p.gain);
+      await delay(30);
     }
+    log(`Đã gửi EQ ${name} 5 band (CMD 0x${cmd.toString(16)}).`);
   }
-  log('Đã gửi EQ MIC0 + MIC1 (5 band mỗi mic)');
 }
 
-/* ===================== EFFECTS / VOL ===================== */
-function bindSlider(id, suffix=''){
-  const el=document.getElementById(id);
-  const val=document.getElementById(id+'Val');
-  if(!el||!val) return;
-  el.oninput=()=>{ val.textContent=el.value + suffix; };
+/* ===================== VOLUME + PGA + INV/DELAY ===================== */
+function bindVal(id, suffix=''){
+  const el=document.getElementById(id), v=document.getElementById(id+'Val');
+  if(el && v) el.oninput=()=>{ v.textContent=el.value+suffix; };
 }
-// Original + Echo + Reverb
-['dryLevel','wetLevel','preDelay','echoWet','echoLoop','echoDelay','echoMaxDelay',
- 'revSpread','revDamp','revRoom','revTime','revEarly','revTail','revLevel','revRecord','revLpf','revHpf'
-].forEach(id=>bindSlider(id));
-// Volume PRE_VOL + PGA
 function bindVol(id){
-  const el=document.getElementById(id);
-  const val=document.getElementById(id+'Val');
-  if(!el||!val) return;
-  el.oninput=()=>{ val.textContent=parseFloat(el.value).toFixed(1)+' dB'; };
+  const el=document.getElementById(id), v=document.getElementById(id+'Val');
+  if(el && v) el.oninput=()=>{ v.textContent=parseFloat(el.value).toFixed(1)+' dB'; };
 }
-['volMic0','volMic1','volMic2','volMic3','volI2sl','volI2sr','pga0','pga1','pga2','pga3'].forEach(bindVol);
-bindSlider('drcTh',' dB');
-document.getElementById('drcRatio').oninput=function(){ document.getElementById('drcRatioVal').textContent=this.value+':1'; };
-
-function resetEffects(){
-  const defs={
-    dryLevel:106, wetLevel:105, preDelay:15,
-    echoWet:110, echoLoop:43, echoDelay:40, echoMaxDelay:60,
-    revSpread:63, revDamp:26, revRoom:151, revTime:0,
-    revEarly:42, revTail:220, revLevel:8, revRecord:80, revLpf:29, revHpf:23
-  };
-  Object.keys(defs).forEach(id=>{
-    const el=document.getElementById(id);
-    if(el){ el.value=defs[id]; el.dispatchEvent(new Event('input')); }
-  });
-  document.getElementById('echoEN').checked=true;
-  document.getElementById('revEN').checked=true;
-  document.getElementById('revLpfEN').checked=true;
-  document.getElementById('revHpfEN').checked=true;
-  log('Đã khôi phục giá trị mặc định từ ảnh phần mềm gốc');
+function toggleRevPill(id){
+  const chk=document.getElementById(id), btn=document.getElementById(id+'Btn');
+  if(!chk) return;
+  chk.checked=!chk.checked;
+  if(btn) btn.classList.toggle('on', chk.checked);
 }
-
-async function applyEffects(){
-  const dry=+dryLevel.value, wet=+wetLevel.value, preD=+preDelay.value;
-  const echoOn=echoEN.checked?1:0;
-  const eWet=+echoWet.value, eLoop=+echoLoop.value, eDelay=+echoDelay.value, eMax=+echoMaxDelay.value;
-  const revOn=revEN.checked?1:0;
-  const spread=+revSpread.value, damp=+revDamp.value, room=+revRoom.value, rtime=+revTime.value;
-  const early=+revEarly.value, tail=+revTail.value, rlev=+revLevel.value, rrec=+revRecord.value;
-  const lpf=+revLpf.value, hpf=+revHpf.value;
-  const lpfOn=revLpfEN.checked?1:0, hpfOn=revHpfEN.checked?1:0;
-
-  log(`Original Dry=${dry} Wet=${wet} PreDelay=${preD}`);
-  log(`Echo EN=${echoOn} WetRatio=${eWet} Loop=${eLoop} Delay=${eDelay} MaxDelay=${eMax}`);
-  log(`Reverb EN=${revOn} Spread=${spread} Damp=${damp} Room=${room} Time=${rtime}`);
-  log(`Early=${early} Tail=${tail} RevLevel=${rlev} Record=${rrec} LPF=${lpf}/${lpfOn} HPF=${hpf}/${hpfOn}`);
-
-  // CMD 0x20 Echo (protocol) — EN + Wet + Loop + Delay + MaxDelay
-  await sendFrame(0x01, 0x20, [echoOn, eWet&0xFF, eLoop&0xFF, eDelay&0xFF, eMax&0xFF]);
-  await delay(50);
-  // CMD 0x1F Reverb — các tham số chính
-  await sendFrame(0x01, 0x1F, [
-    revOn, spread&0xFF, damp&0xFF, room&0xFF, rtime&0xFF,
-    early&0xFF, tail&0xFF, rlev&0xFF, rrec&0xFF, lpf&0xFF, hpf&0xFF
-  ]);
-  await delay(50);
-  // Dry / Wet / PreDelay (thường thuộc khối effect mix)
-  await sendFrame(0x01, 0x1E, [dry&0xFF, wet&0xFF, preD&0xFF]);
-  log('Đã gửi Echo + Reverb (đồng bộ giao diện gốc)');
+function bindRevPair(id){
+  const r=document.getElementById(id), n=document.getElementById(id+'Num');
+  if(!r||!n) return;
+  r.oninput=()=>{ n.value=r.value; };
+  n.oninput=()=>{ r.value=n.value; };
 }
+['volMic0','volMic1','volMic2','volMic3','volI2sl','volI2sr'].forEach(bindVol);
+['dryLevel','wetLevel','preDelay','revSpread','revDamp','revRoom','revTime','revEarly','revTail','revLevel','revRecord','revLpf','revHpf'].forEach(bindRevPair);
+['echoWet','echoLoop','echoDelay','echoMaxDelay'].forEach(id=>bindVal(id));
+bindVal('ngTh',' dB'); bindVal('ngAtk',' ms'); bindVal('ngRel',' ms');
+
 async function applyVol(){
-  const m0=+volMic0.value, m1=+volMic1.value, m2=+volMic2.value, m3=+volMic3.value;
-  const i2l=+volI2sl.value, i2r=+volI2sr.value;
-  const th=+drcTh.value;
-  log(`PRE_VOL MIC0=${m0} MIC1=${m1} MIC2=${m2} MIC3=${m3} I2SL=${i2l} I2SR=${i2r}`);
-  // CMD 0x14 — audio path / pre vol (protocol: per-channel enable + level)
-  // Gửi level đã scale (0 dB ≈ giữa range)
-  const scale=v=>Math.round((v+20)*3)&0xFF; // rough map -20..+20 → byte
-  await sendFrame(0x01, 0x14, [0x00, scale(m0), scale(m1), scale(m2), scale(m3), scale(i2l), scale(i2r)]);
-  await delay(40);
-  // PGA analog
-  await sendFrame(0x01, 0x15, [scale(+pga0.value), scale(+pga1.value), scale(+pga2.value), scale(+pga3.value)]);
-  await delay(40);
-  await sendFrame(0x01, 0x28, [th&0xFF]);
-  log('Đã gửi Volume PRE_VOL + PGA + DRC');
+  // PRE_VOL (CMD 0x87 EX 0..5)
+  const vols=['volMic0','volMic1','volMic2','volMic3','volI2sl','volI2sr'].map(id=>parseFloat(document.getElementById(id).value)||0);
+  for(let i=0;i<vols.length;i++){
+    await sendFrame(0x01, 0x87, [i, ...i16le(Math.round(vols[i]*10))]);
+    await delay(20);
+  }
+  // PGA0..3 (CMD 0x82 EX 0..3)
+  for(let i=0;i<4;i++){
+    const pg=parseFloat(document.getElementById('pga'+i).value)||0;
+    await sendFrame(0x01, 0x82, [i, ...i16le(Math.round(pg*10))]);
+    await delay(20);
+  }
+  // INV (CMD 0x14 EX 9, 10, 11)
+  await sendFrame(0x01, 0x14, [9,  daclInv.checked?1:0]); await delay(15);
+  await sendFrame(0x01, 0x14, [10, dacrInv.checked?1:0]); await delay(15);
+  await sendFrame(0x01, 0x14, [11, dacsInv.checked?1:0]); await delay(15);
+  // Delay (CMD 0x28 EX 0, 1, 2)
+  const dArr=[
+    [0, daclEn.checked?1:0, parseFloat(daclDelay.value)||0, parseFloat(daclMax.value)||0],
+    [1, dacrEn.checked?1:0, parseFloat(dacrDelay.value)||0, parseFloat(dacrMax.value)||0],
+    [2, dacsEn.checked?1:0, parseFloat(dacsDelay.value)||0, parseFloat(dacsMax.value)||0]
+  ];
+  for(const [ex, en, d, m] of dArr){
+    await sendFrame(0x01, 0x28, [ex, en, ...u16le(Math.round(d*10)), ...u16le(Math.round(m))]);
+    await delay(20);
+  }
+  log('Đã gửi PRE_VOL + PGA0~3 + INV/Delay.');
+}
+
+/* ===================== EFFECTS ===================== */
+function resetEffects(){
+  const defs={dryLevel:100,wetLevel:105,preDelay:15,echoWet:110,echoLoop:43,echoDelay:40,echoMaxDelay:60,
+    revSpread:63,revDamp:20,revRoom:160,revTime:56,revEarly:40,revTail:185,revLevel:24,revRecord:80,revLpf:25,revHpf:25};
+  Object.entries(defs).forEach(([id,val])=>{ const el=document.getElementById(id); if(el){ el.value=val; el.dispatchEvent(new Event('input')); } });
+  ['revEN','revLpfEN','revHpfEN'].forEach(id=>{
+    const c=document.getElementById(id), b=document.getElementById(id+'Btn');
+    if(c) c.checked=true; if(b) b.classList.add('on');
+  });
+  log('Đã khôi phục thông số Reverb theo ảnh F86 CONTROL.exe.');
+}
+async function applyEffects(){
+  await sendFrame(0x01, 0x90, [+dryLevel.value, +wetLevel.value, +preDelay.value]); await delay(30);
+  await sendFrame(0x01, 0x20, [echoEN.checked?1:0, +echoWet.value, +echoLoop.value, +echoDelay.value, +echoMaxDelay.value]); await delay(30);
+  await sendFrame(0x01, 0x1F, [revEN.checked?1:0, +revSpread.value, +revDamp.value, +revRoom.value, +revTime.value,
+    +revEarly.value, +revTail.value, +revLevel.value, +revRecord.value, +revLpf.value, +revHpf.value,
+    revLpfEN.checked?1:0, revHpfEN.checked?1:0]);
+  log('Đã gửi Echo / Reverb / Original Mix.');
+}
+
+/* ===================== HOWLING / NOISE GATE / REG ===================== */
+async function applyHowling(){
+  await sendFrame(0x01, 0x55, [shiftEn.checked?1:0, +shiftVal.value]); await delay(25);
+  await sendFrame(0x01, 0x58, [notchEn.checked?1:0, +notchDepth.value]); await delay(25);
+  await sendFrame(0x01, 0x59, [hVolEn.checked?1:0]);
+  log('Đã gửi cấu hình Howling.');
+}
+async function applyNoiseGate(){
+  const ch=+ngChannel.value, en=ngEn.checked?1:0;
+  await sendFrame(0x01, 0x96, [ch, en, ...i16le(+ngTh.value), ...u16le(+ngAtk.value), ...u16le(+ngRel.value)]);
+  log(`Đã gửi NoiseGate kênh EX=${ch}.`);
+}
+async function cmdReadReg(){
+  const addr=parseInt(regAddr.value,16)||0;
+  await sendFrame(0x00, 0xB4, u16le(addr));
+}
+async function cmdWriteReg(){
+  const addr=parseInt(regAddr.value,16)||0, val=parseInt(regVal.value,16)||0;
+  await sendFrame(0x01, 0xB4, [...u16le(addr), ...u16le(val)]);
 }
 
 /* ===================== SAVE / EXPORT / IMPORT ===================== */
 async function saveToChip(){
-  log('=== GHI TOÀN BỘ CẤU HÌNH LÊN CHIP ===');
-  await applyEQ();
-  await delay(60);
-  await applyMicEQ();
-  await delay(60);
-  await applyEffects();
-  await delay(60);
+  log('=== DOWNLOAD ALL TO CHIP ===');
+  await applyAudioPath();
   await applyVol();
-  log('Đã gửi xong. Tắt nguồn bo rồi bật lại để kiểm tra lưu.');
+  await applyEQ();
+  await applyMicEQ();
+  await applyEffects();
+  log('Đã ghi toàn bộ cấu hình lên chip.');
 }
 function exportConfig(){
-  const cfg={
-    version:2,
-    chip:'KT0708E',
-    eq16:getEQGains(),
-    original:{dry:+dryLevel.value, wet:+wetLevel.value, preDelay:+preDelay.value},
-    echo:{
-      en:echoEN.checked, wetRatio:+echoWet.value, loopRatio:+echoLoop.value,
-      delay:+echoDelay.value, maxDelay:+echoMaxDelay.value
-    },
-    reverb:{
-      en:revEN.checked, spread:+revSpread.value, daming:+revDamp.value,
-      roomSize:+revRoom.value, revTime:+revTime.value,
-      early:+revEarly.value, tail:+revTail.value, level:+revLevel.value,
-      record:+revRecord.value, lpf:+revLpf.value, lpfEN:revLpfEN.checked,
-      hpf:+revHpf.value, hpfEN:revHpfEN.checked
-    },
-    vol:{pre:+preVol.value, post:+postVol.value, drcTh:+drcTh.value, drcRatio:+drcRatio.value},
-    time:new Date().toISOString()
-  };
-  const blob=new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'});
+  const cfg={version:2, chip:'KT0708E', eq16:getEQGains(), audioPath:audioPathState, other:otherState, time:new Date().toISOString()};
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='KT0708E_config_'+Date.now()+'.json';
-  a.click();
-  log('Đã xuất file cấu hình JSON (đồng bộ giao diện gốc)');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));
+  a.download='KT0708E_v2_config.json'; a.click();
+  log('Đã xuất JSON.');
 }
 function importConfig(file){
-  const reader=new FileReader();
-  reader.onload=()=>{
+  const r=new FileReader();
+  r.onload=()=>{
     try{
-      const cfg=JSON.parse(reader.result);
+      const cfg=JSON.parse(r.result);
       if(cfg.eq16 && cfg.eq16.length===16){
-        cfg.eq16.forEach((g,i)=>{
-          const inp=document.getElementById('eq'+i);
-          if(inp){ inp.value=g; document.getElementById('eqv'+i).textContent=g; }
-        });
+        cfg.eq16.forEach((g,i)=>{ const el=document.getElementById('eq'+i); if(el){ el.value=g; el.dispatchEvent(new Event('input')); } });
       }
-      if(cfg.original){
-        dryLevel.value=cfg.original.dry??106; dryLevel.dispatchEvent(new Event('input'));
-        wetLevel.value=cfg.original.wet??105; wetLevel.dispatchEvent(new Event('input'));
-        preDelay.value=cfg.original.preDelay??15; preDelay.dispatchEvent(new Event('input'));
-      }
-      if(cfg.echo){
-        echoEN.checked=!!cfg.echo.en;
-        echoWet.value=cfg.echo.wetRatio??110; echoWet.dispatchEvent(new Event('input'));
-        echoLoop.value=cfg.echo.loopRatio??43; echoLoop.dispatchEvent(new Event('input'));
-        echoDelay.value=cfg.echo.delay??40; echoDelay.dispatchEvent(new Event('input'));
-        echoMaxDelay.value=cfg.echo.maxDelay??60; echoMaxDelay.dispatchEvent(new Event('input'));
-      }
-      if(cfg.reverb){
-        revEN.checked=!!cfg.reverb.en;
-        revSpread.value=cfg.reverb.spread??63; revSpread.dispatchEvent(new Event('input'));
-        revDamp.value=cfg.reverb.daming??26; revDamp.dispatchEvent(new Event('input'));
-        revRoom.value=cfg.reverb.roomSize??151; revRoom.dispatchEvent(new Event('input'));
-        revTime.value=cfg.reverb.revTime??0; revTime.dispatchEvent(new Event('input'));
-        revEarly.value=cfg.reverb.early??42; revEarly.dispatchEvent(new Event('input'));
-        revTail.value=cfg.reverb.tail??220; revTail.dispatchEvent(new Event('input'));
-        revLevel.value=cfg.reverb.level??8; revLevel.dispatchEvent(new Event('input'));
-        revRecord.value=cfg.reverb.record??80; revRecord.dispatchEvent(new Event('input'));
-        revLpf.value=cfg.reverb.lpf??29; revLpf.dispatchEvent(new Event('input'));
-        revHpf.value=cfg.reverb.hpf??23; revHpf.dispatchEvent(new Event('input'));
-        revLpfEN.checked=cfg.reverb.lpfEN!==false;
-        revHpfEN.checked=cfg.reverb.hpfEN!==false;
-      }
-      if(cfg.vol){
-        preVol.value=cfg.vol.pre||0; preVol.dispatchEvent(new Event('input'));
-        postVol.value=cfg.vol.post||0; postVol.dispatchEvent(new Event('input'));
-        drcTh.value=cfg.vol.drcTh||12; drcTh.dispatchEvent(new Event('input'));
-      }
-      log('Đã nạp cấu hình từ file');
-    }catch(e){ log('Lỗi file: '+e.message); alert('File không hợp lệ'); }
+      log('Đã nạp cấu hình từ JSON.');
+    }catch(e){ alert('File JSON không hợp lệ'); }
   };
-  reader.readAsText(file);
+  r.readAsText(file);
 }
 
-/* ===================== TABS & EVENTS ===================== */
-document.querySelectorAll('.tab').forEach(t=>{
-  t.onclick=()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active');
-    document.querySelectorAll('[id^=panel-]').forEach(p=>p.classList.add('hidden'));
-    document.getElementById('panel-'+t.dataset.tab).classList.remove('hidden');
-  };
-});
-document.getElementById('btnConnect').onclick=connect;
-document.getElementById('btnDisconnect').onclick=disconnect;
-document.getElementById('btnReadChip').onclick=forceReadChip;
-document.getElementById('btnSaveChip').onclick=saveToChip;
-document.getElementById('btnExport').onclick=exportConfig;
-document.getElementById('btnImport').onclick=()=>document.getElementById('fileImport').click();
-document.getElementById('fileImport').onchange=e=>{ if(e.target.files[0]) importConfig(e.target.files[0]); };
-
-buildEQ();
-buildMicEQ('eq-mic0','m0');
-buildMicEQ('eq-mic1','m1');
-
-// Hiện cảnh báo ngay khi mở bằng Safari
-if(isSafari() || !('serial' in navigator)){
-  const box=document.getElementById('safariBox');
-  if(box) box.style.display='block';
-  if(isSafari()) log('Đang mở bằng Safari — Web Serial không khả dụng. Dùng Chrome/Edge để kết nối chip.');
+/* ===================== INIT ===================== */
+function switchTab(tabName){
+  document.querySelectorAll('.tab').forEach(x=>{
+    x.classList.toggle('active', x.dataset.tab === tabName);
+  });
+  document.querySelectorAll('[id^=panel-]').forEach(p=>{
+    p.classList.toggle('hidden', p.id !== 'panel-'+tabName);
+  });
 }
+function initApp(){
+  const tabsWrap=document.querySelector('.tabs');
+  if(tabsWrap){
+    tabsWrap.addEventListener('click', e=>{
+      const t=e.target.closest('.tab');
+      if(t && t.dataset.tab) switchTab(t.dataset.tab);
+    });
+  }
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.style.cursor='pointer';
+    t.setAttribute('role','button');
+    t.setAttribute('tabindex','0');
+    t.addEventListener('keydown', e=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); switchTab(t.dataset.tab); }
+    });
+  });
+  const bindClick=(id, fn)=>{ const el=document.getElementById(id); if(el) el.addEventListener('click', fn); };
+  bindClick('btnConnect', connect);
+  bindClick('btnDisconnect', disconnect);
+  bindClick('btnReadChip', forceReadChip);
+  bindClick('btnSaveChip', saveToChip);
+  bindClick('btnExport', exportConfig);
+  bindClick('btnImport', ()=>{ const fi=document.getElementById('fileImport'); if(fi) fi.click(); });
+  const fi=document.getElementById('fileImport');
+  if(fi) fi.addEventListener('change', e=>{ if(e.target.files[0]) importConfig(e.target.files[0]); });
 
-// Service Worker — offline + PWA
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  try { buildAudioPath(); } catch(e){ console.error('buildAudioPath:', e); }
+  try { buildEQ(); } catch(e){ console.error('buildEQ:', e); }
+  try { buildMicEQ('eq-mic0','m0'); } catch(e){ console.error('buildMicEQ 0:', e); }
+  try { buildMicEQ('eq-mic1','m1'); } catch(e){ console.error('buildMicEQ 1:', e); }
+  if(isSafari() || !('serial' in navigator)){
+    const sb=document.getElementById('safariBox');
+    if(sb) sb.style.display='block';
+  }
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initApp);
+}else{
+  initApp();
 }
 </script>
 </body>
