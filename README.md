@@ -11,7 +11,7 @@ App web chỉnh **EQ 16 band**, Echo, Reverb, Volume/DRC và nạp cấu hình v
 ## Dùng ngay trên web
 
 1. Mở link GitHub Pages (sau khi bật Pages):  
-   `https://<username>.github.io/KT0708E-DSP-Studio/`
+   `https://krogvn01.github.io/KT0708E-DSP-Studio/`
 2. Dùng **Chrome** hoặc **Edge** (Android / Windows / Mac).
 3. Cắm OTG + dây USB data vào bo KT0708E.
 4. Bấm **Kết nối Serial / OTG** → chọn cổng.
