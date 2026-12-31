@@ -80,7 +80,7 @@ README.md
 - Baud mặc định: **115200**
 - Sau khi ghi vào chip nên **tắt nguồn bo rồi bật lại** để kiểm tra lưu bền
 - Nếu chip trả lỗi `0xE8` thì mới cần dùng nút “Thử gửi Password”
-- Protocol lấy từ phần mềm `F86 CONTROL.exe`
+
 
 ---
 
