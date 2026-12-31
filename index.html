@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>KT0708E DSP Studio — Safari / Chrome / Edge • v5</title>
+<title>KT0708E DSP Studio — Safari / Chrome / Edge • v9</title>
 <style>
 :root{--bg:#0b1220;--card:#152033;--accent:#38bdf8;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--text:#e2e8f0;--muted:#94a3b8;--line:#243247;--panel:#1a2740}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -191,9 +191,18 @@ select{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 <div id="panel-eq" class="card hidden">
   <div class="sec-title">
     <span>EQ_PTMIC — 16 Band (CMD 0x69, EX 0..15)</span>
-    <button class="secondary" style="padding:5px 10px;min-height:auto;font-size:11.5px" onclick="resetEQ()">Flat 0 dB</button>
+    <div class="row" style="margin:0;gap:4px">
+      <button class="secondary" style="padding:4px 8px;min-height:auto;font-size:11px" onclick="presetEQ('vocal')">Vocal</button>
+      <button class="secondary" style="padding:4px 8px;min-height:auto;font-size:11px" onclick="presetEQ('karaoke')">Karaoke</button>
+      <button class="secondary" style="padding:4px 8px;min-height:auto;font-size:11px" onclick="presetEQ('hp125')">HP 125Hz</button>
+      <button class="secondary" style="padding:4px 8px;min-height:auto;font-size:11px" onclick="presetEQ('mic0_4')">Mic0~4</button>
+      <button class="secondary" style="padding:4px 8px;min-height:auto;font-size:11px" onclick="resetEQ()">Flat 0 dB</button>
+    </div>
   </div>
-  <p class="small" style="margin-bottom:8px">Chuẩn Little-Endian: [EX, EN, Type, Freq_L, Freq_H, Q_L, Q_H, Gain_L, Gain_H] · Q = 0.707 · Gain ±12 dB</p>
+  <div class="row" style="justify-content:space-between;margin:4px 0 8px">
+    <label><input type="checkbox" id="eq16AllEn" checked onchange="toggleAllEQ16(this.checked)"> Bật tất cả 16 band</label>
+    <label><input type="checkbox" id="eq16Adv" onchange="toggleEQ16Adv(this.checked)"> Chỉnh chi tiết (EN / Type / Freq / Q)</label>
+  </div>
   <div id="eq-ptmic"></div>
   <div class="row" style="margin-top:10px">
     <button onclick="applyEQ()">Áp dụng EQ 16 Band</button>
@@ -393,7 +402,6 @@ select{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
   </div>
 </div>
 
-<p class="footer">KT0708E DSP Studio v2.0 · Đồng bộ kt_protocol.xlsx & F86 CONTROL.exe<br>Mở bằng Chrome / Edge để kết nối Web Serial · Có thể cài làm PWA</p>
 
 <script>
 /* ===================== PROTOCOL HELPERS (LITTLE-ENDIAN) ===================== */
@@ -615,29 +623,108 @@ async function sendEqBand(cmd, bandIdx, en, type, freqHz, qVal, gainDb){
 
 /* ===================== 16 BAND EQ (PTMIC - CMD 0x69) ===================== */
 const BAND_FREQ = [40,63,100,160,250,400,630,1000,1600,2500,4000,6300,8000,10000,12500,16000];
+const EQ16_PRESETS = {
+  vocal:   [-2.0,-1.5,-1.0, 0.0, 1.5, 2.5, 3.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.0,-1.0],
+  karaoke: [-1.5,-1.0, 0.5, 1.5, 1.0,-1.0,-1.5, 0.0, 1.5, 2.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.5],
+  hp125:   [-18.0,-12.0,-5.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  mic0_4:  [-3.0,-3.0,-2.0,-1.0, 0.0, 0.0, 0.0, 0.0, 0.0,-3.9, 0.0, 0.0,-3.0,-3.0,-3.0,-3.0]
+};
+const EQ16_DETAIL_PRESETS = {
+  hp125: {
+    en:   [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    type: [2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    freq: [40,63,125,160,250,400,630,1000,1600,2500,4000,6300,8000,10000,12500,16000],
+    q:    [0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707]
+  },
+  mic0_4: {
+    en:   [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+    type: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    freq: [40,63,100,160,250,350,630,1000,1600,8000,4000,6300,13000,10000,12500,16000],
+    q:    [0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707,0.707]
+  }
+};
 function buildEQ(){
   const el=document.getElementById('eq-ptmic');
   el.innerHTML='';
   BAND_FREQ.forEach((f,i)=>{
     const label=f>=1000?(f/1000)+'k':f;
-    const div=document.createElement('div');
-    div.className='eq-band';
-    div.innerHTML=`<span>${label}</span><input type="range" min="-12" max="12" value="0" step="0.5" id="eq${i}"><span id="eqv${i}">0 dB</span>`;
-    el.appendChild(div);
-    div.querySelector('input').oninput=e=>{ document.getElementById('eqv'+i).textContent=e.target.value+' dB'; };
+    const box=document.createElement('div');
+    box.className='box';
+    box.style.padding='6px 8px';
+    box.style.margin='4px 0';
+    box.innerHTML=`
+      <div class="eq-band">
+        <span>${label}</span>
+        <input type="range" min="-12" max="12" value="0" step="0.5" id="eq${i}">
+        <span id="eqv${i}">0.0 dB</span>
+      </div>
+      <div class="row eq16-adv hidden" style="margin:4px 0 0;justify-content:space-between">
+        <label><input type="checkbox" id="eq_en${i}" checked> EN</label>
+        <select id="eq_type${i}" style="padding:2px 6px;font-size:11px">
+          <option value="0" selected>PeakNotch</option>
+          <option value="1">LF(LP)</option>
+          <option value="2">HF(HP)</option>
+          <option value="3">LS</option>
+          <option value="4">HS</option>
+        </select>
+        <label>Hz <input type="number" id="eq_f${i}" min="15" max="20000" value="${f}" style="width:66px;padding:3px 5px;font-size:11px"></label>
+        <label>Q <input type="number" id="eq_q${i}" min="0.2" max="10" step="0.01" value="0.707" style="width:58px;padding:3px 5px;font-size:11px"></label>
+      </div>
+    `;
+    el.appendChild(box);
+    box.querySelector('#eq'+i).oninput=e=>{
+      document.getElementById('eqv'+i).textContent=parseFloat(e.target.value).toFixed(1)+' dB';
+    };
   });
+}
+function toggleAllEQ16(on){
+  for(let i=0;i<16;i++){
+    const c=document.getElementById('eq_en'+i);
+    if(c) c.checked=!!on;
+  }
+}
+function toggleEQ16Adv(show){
+  document.querySelectorAll('.eq16-adv').forEach(row=>row.classList.toggle('hidden', !show));
 }
 function resetEQ(){
   for(let i=0;i<16;i++){
     const inp=document.getElementById('eq'+i);
-    if(inp){ inp.value=0; document.getElementById('eqv'+i).textContent='0 dB'; }
+    if(inp){ inp.value=0; document.getElementById('eqv'+i).textContent='0.0 dB'; }
+    const c=document.getElementById('eq_en'+i); if(c) c.checked=true;
+    const t=document.getElementById('eq_type'+i); if(t) t.value=0;
+    const f=document.getElementById('eq_f'+i); if(f) f.value=BAND_FREQ[i];
+    const q=document.getElementById('eq_q'+i); if(q) q.value=0.707;
   }
+  const allEn=document.getElementById('eq16AllEn'); if(allEn) allEn.checked=true;
+}
+function presetEQ(name){
+  const arr=EQ16_PRESETS[name]; if(!arr) return;
+  const det=EQ16_DETAIL_PRESETS[name];
+  arr.forEach((g,i)=>{
+    const inp=document.getElementById('eq'+i);
+    if(inp){ inp.value=g; document.getElementById('eqv'+i).textContent=Number(g).toFixed(1)+' dB'; }
+    if(det){
+      const c=document.getElementById('eq_en'+i); if(c) c.checked=!!det.en[i];
+      const t=document.getElementById('eq_type'+i); if(t) t.value=det.type[i];
+      const f=document.getElementById('eq_f'+i); if(f) f.value=det.freq[i];
+      const q=document.getElementById('eq_q'+i); if(q) q.value=det.q[i];
+    }
+  });
+  log('Đã nạp preset EQ 16 band: '+name);
 }
 function getEQGains(){ return BAND_FREQ.map((_,i)=>parseFloat(document.getElementById('eq'+i).value)||0); }
 async function applyEQ(){
   const gains=getEQGains();
   for(let b=0;b<16;b++){
-    await sendEqBand(0x69, b, 1, 0, BAND_FREQ[b], 0.707, gains[b]);
+    const enEl=document.getElementById('eq_en'+b);
+    const tyEl=document.getElementById('eq_type'+b);
+    const frEl=document.getElementById('eq_f'+b);
+    const qEl=document.getElementById('eq_q'+b);
+    const en=enEl ? (enEl.checked?1:0) : 1;
+    const type=tyEl ? (+tyEl.value||0) : 0;
+    const freq=frEl ? (parseFloat(frEl.value)||BAND_FREQ[b]) : BAND_FREQ[b];
+    const qVal=qEl ? (parseFloat(qEl.value)||0.707) : 0.707;
+    await sendEqBand(0x69, b, en, type, freq, qVal, gains[b]);
     await delay(30);
   }
   log('Đã gửi EQ_PTMIC 16 band (chuẩn Little-Endian).');

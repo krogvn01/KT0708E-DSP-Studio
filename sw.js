@@ -1,4 +1,4 @@
-const CACHE = 'kt0708-dsp-v6';
+const CACHE = 'kt0708-dsp-v9';
 const ASSETS = [
   './',
   './index.html',
